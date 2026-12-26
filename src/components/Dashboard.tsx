@@ -12,7 +12,7 @@ import { monthlyEquivalent } from '../lib/money';
 import { getDueItems, type DueItem } from '../lib/reminders';
 import { useAppData } from '../state/useAppData';
 import type { TabId } from './TabBar';
-import { MailIcon } from './icons';
+import { CardIcon, CheckIcon, InstallmentsIcon, MailIcon } from './icons';
 import { ItemRow } from './ItemRow';
 import { useMarkDone } from './useMarkDone';
 import styles from './Dashboard.module.css';
@@ -102,13 +102,13 @@ export function Dashboard({
               className="button button-primary"
               onClick={() => onNavigate('subscriptions')}
             >
-              Add a subscription
+              <CardIcon size={18} /> Add a subscription
             </button>
             <button
               className="button"
               onClick={() => onNavigate('installments')}
             >
-              Add an installment plan
+              <InstallmentsIcon size={18} /> Add an installment plan
             </button>
           </div>
         </div>
@@ -167,7 +167,7 @@ export function Dashboard({
       <div className={styles.reminders}>
         {!emailReady ? (
           <button className="button" onClick={() => onNavigate('settings')}>
-            Set up email reminders
+            <MailIcon size={18} /> Set up email reminders
           </button>
         ) : sendState === 'sent' ? (
           <p className="status" role="status">
@@ -238,11 +238,11 @@ function DueRow({
     >
       <button
         type="button"
-        className={`button ${styles.action}`}
+        className={`button button-soft ${styles.action}`}
         onClick={onDone}
         aria-label={`${action}: ${name}`}
       >
-        {action}
+        <CheckIcon size={16} /> {action}
       </button>
     </ItemRow>
   );

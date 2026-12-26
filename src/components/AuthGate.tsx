@@ -11,6 +11,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { passkeysSupported, signInWithPasskey } from '../lib/passkeys';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import type { AuthedUser } from '../state/useAppData';
+import { FingerprintIcon, MailIcon } from './icons';
 import styles from './AuthGate.module.css';
 
 type LinkState = 'idle' | 'sending' | 'error';
@@ -132,6 +133,7 @@ function SignIn() {
                 onClick={signInPasskey}
                 disabled={passkeyBusy}
               >
+                <FingerprintIcon size={18} />
                 {passkeyBusy ? 'Waiting…' : 'Sign in with Face ID / Touch ID'}
               </button>
             </div>
@@ -158,6 +160,7 @@ function SignIn() {
               className={`button button-block ${passkeysSupported() ? '' : 'button-primary'}`}
               disabled={state === 'sending' || !email}
             >
+              <MailIcon size={18} />
               {state === 'sending' ? 'Sending…' : 'Email me a code'}
             </button>
           </form>

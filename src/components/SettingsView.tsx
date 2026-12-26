@@ -20,7 +20,7 @@ import { isDemo } from '../lib/demo';
 import { useAppData } from '../state/useAppData';
 import type { AppData } from '../types';
 import { ConfirmDialog } from './ConfirmDialog';
-import { MailIcon } from './icons';
+import { FingerprintIcon, MailIcon, TrashIcon } from './icons';
 import styles from './SettingsView.module.css';
 
 type PasskeyState = 'idle' | 'working' | 'error';
@@ -311,11 +311,11 @@ export function SettingsView() {
                   </span>
                   <button
                     type="button"
-                    className="text-button"
+                    className="icon-button icon-button-danger"
                     onClick={() => setPendingDelete(passkey)}
                     aria-label={`Remove ${passkey.friendlyName || 'this device'}`}
                   >
-                    Remove
+                    <TrashIcon size={18} />
                   </button>
                 </li>
               ))}
@@ -327,6 +327,7 @@ export function SettingsView() {
             onClick={handleEnrollPasskey}
             disabled={passkeyState === 'working'}
           >
+            <FingerprintIcon size={18} />
             {passkeyState === 'working'
               ? 'Setting up…'
               : 'Enable Face ID / Touch ID'}

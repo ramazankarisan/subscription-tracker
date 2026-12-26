@@ -10,7 +10,7 @@ import { useAppData } from '../state/useAppData';
 import type { Installment } from '../types';
 import { ConfirmDialog } from './ConfirmDialog';
 import { InstallmentForm } from './InstallmentForm';
-import { PlusIcon } from './icons';
+import { CheckIcon, EditIcon, PlusIcon, TrashIcon, UndoIcon } from './icons';
 import { ItemRow } from './ItemRow';
 import { Modal } from './Modal';
 import { PaymentProgress } from './PaymentProgress';
@@ -106,6 +106,52 @@ export function InstallmentsView({ leadDays }: { leadDays: number }) {
                   installment.currency,
                 )}
                 amountNote="per payment"
+                actions={
+                  <>
+                    {!isComplete && (
+                      <button
+                        className="button button-soft"
+                        onClick={() => pay(installment)}
+                        aria-label={`Mark paid: ${installment.name}`}
+                        title="Mark the next payment as paid"
+                      >
+                        <CheckIcon size={16} /> Mark paid
+                      </button>
+                    )}
+                    {installment.paidPayments > 0 && (
+                      <button
+                        className="icon-button"
+                        onClick={() => {
+                          dismiss();
+                          markInstallmentUnpaid(installment.id);
+                        }}
+                        aria-label={`Undo payment for ${installment.name}`}
+                        title="Undo last payment"
+                      >
+                        <UndoIcon size={18} />
+                      </button>
+                    )}
+                    <button
+                      className="icon-button"
+                      onClick={() => openEdit(installment)}
+                      title="Edit"
+                      aria-label={`Edit ${installment.name}`}
+                    >
+                      <EditIcon size={18} />
+                    </button>
+                    <button
+                      className="icon-button icon-button-danger"
+                      onClick={() => {
+                        dismiss();
+                        setPendingDelete(installment);
+                      }}
+                      title="Delete"
+                      aria-label={`Delete ${installment.name}`}
+                    >
+                      <TrashIcon size={18} />
+                    </button>
+                  </>
+                }
               >
                 <PaymentProgress
                   paid={installment.paidPayments}
@@ -122,48 +168,6 @@ export function InstallmentsView({ leadDays }: { leadDays: number }) {
                 {installment.notes && (
                   <p className="hint">{installment.notes}</p>
                 )}
-                <div className="row-actions">
-                  {!isComplete && (
-                    <button
-                      className="text-button"
-                      onClick={() => pay(installment)}
-                      aria-label={`Mark paid: ${installment.name}`}
-                      title="Mark the next payment as paid"
-                    >
-                      Mark paid
-                    </button>
-                  )}
-                  {installment.paidPayments > 0 && (
-                    <button
-                      className="text-button"
-                      onClick={() => {
-                        dismiss();
-                        markInstallmentUnpaid(installment.id);
-                      }}
-                      aria-label={`Undo payment for ${installment.name}`}
-                      title="Undo last payment"
-                    >
-                      Undo payment
-                    </button>
-                  )}
-                  <button
-                    className="text-button"
-                    onClick={() => openEdit(installment)}
-                    aria-label={`Edit ${installment.name}`}
-                  >
-                    Edit
-                  </button>
-                  <button
-                    className="text-button text-button-danger"
-                    onClick={() => {
-                      dismiss();
-                      setPendingDelete(installment);
-                    }}
-                    aria-label={`Delete ${installment.name}`}
-                  >
-                    Delete
-                  </button>
-                </div>
               </ItemRow>
             );
           })}

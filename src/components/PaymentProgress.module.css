@@ -7,24 +7,24 @@
 .pips span {
   flex: 1;
   height: 10px;
-  border: 1.5px solid var(--text);
+  border: 1.5px solid var(--accent);
   border-radius: 2px;
   transition: background 0.2s;
 }
 
 .pips .paid {
-  background: var(--text);
+  background: var(--accent);
 }
 
 .track {
   height: 10px;
   margin: 10px 0 7px;
-  border: 1.5px solid var(--text);
+  border: 1.5px solid var(--accent);
   border-radius: 2px;
 }
 
 .fill {
   height: 100%;
-  background: var(--text);
+  background: var(--accent);
   transition: width 0.2s;
 }

@@ -11,6 +11,7 @@ import {
   formatDate,
   relativeDayLabel,
 } from '../lib/dates';
+import { CheckIcon } from './icons';
 import styles from './ItemRow.module.css';
 
 interface ItemRowProps {
@@ -21,6 +22,8 @@ interface ItemRowProps {
   amount: string;
   /** Quiet text under the amount, e.g. "per month". */
   amountNote?: string;
+  /** Buttons along the bottom of the box. */
+  actions?: ReactNode;
   children?: ReactNode;
 }
 
@@ -68,12 +71,16 @@ export function ItemRow({
   name,
   amount,
   amountNote,
+  actions,
   children,
 }: ItemRowProps) {
   return (
     <li className={`${styles.row} ${toneClass(dueDate, leadDays)}`}>
       {dueDate === null ? (
-        <span className={styles.done}>Paid</span>
+        <span className={styles.done}>
+          <CheckIcon size={20} />
+          Paid
+        </span>
       ) : (
         <DateBlock iso={dueDate} />
       )}
@@ -88,6 +95,7 @@ export function ItemRow({
         </div>
         {children}
       </div>
+      {actions && <div className={styles.actions}>{actions}</div>}
     </li>
   );
 }

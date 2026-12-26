@@ -41,8 +41,9 @@
   outline-offset: -4px;
 }
 
-.tabActive {
-  color: var(--text);
+.tabActive,
+.tabActive:hover {
+  color: var(--accent);
   font-weight: 700;
-  border-top-color: var(--text);
+  border-top-color: var(--accent);
 }

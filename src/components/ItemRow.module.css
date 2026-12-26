@@ -14,6 +14,7 @@
   font-weight: 500;
   line-height: 1.15;
   text-align: center;
+  background: var(--surface-2);
   border-radius: var(--radius);
 }
 
@@ -37,9 +38,47 @@
 
 /* A finished plan has no date left to show. */
 .done {
-  padding-block: 4px;
-  font-size: 15px;
+  display: grid;
+  align-self: start;
+  justify-items: center;
+  gap: 3px;
+  padding: 12px 0 10px;
+  font-size: 14px;
   font-weight: 700;
+  color: var(--ok);
+  background: var(--ok-soft);
+  border-radius: var(--radius);
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+}
+
+/* The one main action stays left, the tools go right. */
+.actions > :global(.button) {
+  margin-right: auto;
+}
+
+.actions > :global(.icon-button):first-child {
+  margin-left: auto;
+}
+
+/* Keeps four actions on one line on the narrowest phones. */
+@media (max-width: 345px) {
+  .actions {
+    gap: 4px;
+  }
+
+  .actions > :global(.button) {
+    gap: 5px;
+    padding-inline: 8px;
+  }
+
+  .actions > :global(.icon-button) {
+    width: 38px;
+  }
 }
 
 .line {

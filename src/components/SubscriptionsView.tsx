@@ -8,7 +8,13 @@ import { formatCurrency } from '../lib/format';
 import { useAppData } from '../state/useAppData';
 import type { BillingCycle, Subscription } from '../types';
 import { ConfirmDialog } from './ConfirmDialog';
-import { PlusIcon } from './icons';
+import {
+  CheckIcon,
+  EditIcon,
+  ExternalLinkIcon,
+  PlusIcon,
+  TrashIcon,
+} from './icons';
 import { ItemRow } from './ItemRow';
 import { Modal } from './Modal';
 import { SubscriptionForm } from './SubscriptionForm';
@@ -96,49 +102,53 @@ export function SubscriptionsView({ leadDays }: { leadDays: number }) {
               name={subscription.name}
               amount={formatCurrency(subscription.cost, subscription.currency)}
               amountNote={cycleSuffix(subscription)}
+              actions={
+                <>
+                  <button
+                    className="button button-soft"
+                    onClick={() => renew(subscription)}
+                    aria-label={`Mark renewed: ${subscription.name}`}
+                    title="Advance to the next renewal date"
+                  >
+                    <CheckIcon size={16} /> Mark renewed
+                  </button>
+                  {subscription.cancelUrl && (
+                    <a
+                      className="icon-button"
+                      href={subscription.cancelUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Open cancel link for ${subscription.name}`}
+                      title="Open cancel link"
+                    >
+                      <ExternalLinkIcon size={18} />
+                    </a>
+                  )}
+                  <button
+                    className="icon-button"
+                    onClick={() => openEdit(subscription)}
+                    title="Edit"
+                    aria-label={`Edit ${subscription.name}`}
+                  >
+                    <EditIcon size={18} />
+                  </button>
+                  <button
+                    className="icon-button icon-button-danger"
+                    onClick={() => {
+                      dismiss();
+                      setPendingDelete(subscription);
+                    }}
+                    title="Delete"
+                    aria-label={`Delete ${subscription.name}`}
+                  >
+                    <TrashIcon size={18} />
+                  </button>
+                </>
+              }
             >
               {subscription.notes && (
                 <p className="hint">{subscription.notes}</p>
               )}
-              <div className="row-actions">
-                <button
-                  className="text-button"
-                  onClick={() => renew(subscription)}
-                  aria-label={`Mark renewed: ${subscription.name}`}
-                  title="Advance to the next renewal date"
-                >
-                  Mark renewed
-                </button>
-                {subscription.cancelUrl && (
-                  <a
-                    className="text-button"
-                    href={subscription.cancelUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Open cancel link for ${subscription.name}`}
-                    title="Open cancel link"
-                  >
-                    Cancel link
-                  </a>
-                )}
-                <button
-                  className="text-button"
-                  onClick={() => openEdit(subscription)}
-                  aria-label={`Edit ${subscription.name}`}
-                >
-                  Edit
-                </button>
-                <button
-                  className="text-button text-button-danger"
-                  onClick={() => {
-                    dismiss();
-                    setPendingDelete(subscription);
-                  }}
-                  aria-label={`Delete ${subscription.name}`}
-                >
-                  Delete
-                </button>
-              </div>
             </ItemRow>
           ))}
         </ul>

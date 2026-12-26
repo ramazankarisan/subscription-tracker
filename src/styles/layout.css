@@ -21,18 +21,6 @@
   padding: 0 var(--space-md) 16px;
 }
 
-.row-actions {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 9px;
-  margin: 1px 0 -12px;
-}
-
-/* Delete sits apart, so it isn't tapped by accident. */
-.row-actions .text-button-danger {
-  margin-left: auto;
-}
-
 .empty-state {
   margin: 0 var(--space-xl) 16px;
   padding: 28px 20px;
@@ -60,15 +48,4 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-/* Keeps four row actions on one line on 360px phones. */
-@media (max-width: 385px) {
-  .row-actions {
-    column-gap: 5px;
-  }
-
-  .row-actions .text-button {
-    font-size: 13px;
-  }
 }

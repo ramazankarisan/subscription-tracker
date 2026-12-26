@@ -1,6 +1,6 @@
 ---
 name: SubTrack
-description: A phone-first PWA that shows what is due next. Dates lead every row; colour appears only when something needs you.
+description: A phone-first PWA that shows what is due next. Dates lead every row; one accent for actions, yellow and red for dates that need you.
 colors:
   bg: '#ffffff'
   surface-2: '#f3f3f1'
@@ -9,6 +9,10 @@ colors:
   line: '#e3e3e1'
   edge: '#c4c4c1'
   field: '#85878d'
+  accent: '#0b6b4b'
+  accent-soft: '#e0f1e9'
+  ok: '#0b6b4b'
+  ok-soft: '#e0f1e9'
   due: '#ffd84a'
   late: '#c9301c'
   late-text: '#bd2a17'
@@ -20,6 +24,8 @@ colors:
   line-dark: '#37393d'
   edge-dark: '#505359'
   field-dark: '#7b7e85'
+  accent-dark: '#5fcf9f'
+  accent-soft-dark: '#1d3a2e'
   late-dark: '#f0634e'
   late-text-dark: '#ff806c'
   backdrop-dark: 'rgba(0, 0, 0, 0.6)'
@@ -90,8 +96,8 @@ spacing:
 
 **North star: "Day by day".** The app reads like a wall calendar. Each row opens
 with its due date as a block (weekday, day, month), then the name and the amount.
-Ink on white, one outlined box per item. When nothing is due the screen has
-no colour at all, so yellow or red always means something.
+Ink on white, one outlined box per item, one accent for what you can press.
+Yellow and red are kept for dates that need attention.
 
 The app is opened for seconds, often from a home-screen icon. Home answers "what's
 next?" in its title ("Due by 2 January") and its list; totals come after.
@@ -101,8 +107,12 @@ next?" in its title ("Due by 2 January") and its list; totals come after.
 Tokens live in `src/index.css`. Light and dark are peers, driven by
 `prefers-color-scheme`.
 
-- **Ink** (`--text`) on **white** (`--bg`): text, primary buttons, the active
-  tab, active chips, payment boxes, the undo notice. Ink is the accent.
+- **Ink** (`--text`) on **white** (`--bg`): text, outlined buttons, focus rings,
+  the undo notice.
+- **Accent** (`--accent`, `--on-accent`, `--accent-soft`): primary buttons, the
+  Mark paid and Mark renewed buttons (soft fill), the active tab, active chips and
+  payments made.
+- **Paid green** (`--ok`, `--ok-soft`): the "Paid" block of a finished plan.
 - **Muted** (`--text-muted`): secondary text. Never below 4.5:1.
 - **Line** (`--line`): 1px rules between sections.
 - **Edge** (`--edge`): the outline of a list item. Stronger than Line, so items read
@@ -114,7 +124,8 @@ Tokens live in `src/index.css`. Light and dark are peers, driven by
   and the confirm button of a destructive dialog.
 
 **The Colour Means Something Rule.** Yellow is due soon. Red is overdue, failed or
-destructive. Nothing else gets a hue: no brand colour, no success green, no tints.
+destructive. Green is paid off. The accent is something to press, or progress made.
+A date that is not due yet sits on plain grey. No other hues.
 
 **The Say It Too Rule.** A coloured block always has the words beside it ("In 2 days", "3 days late"). Colour is never the only signal.
 
@@ -141,17 +152,19 @@ ink bar.
 - **Payment progress** (`PaymentProgress`): one box per payment, filled when paid.
   Above 12 payments it becomes one solid bar. The row states the count in words.
 - **Buttons** (`.button`): 1.5px ink outline, 6px radius, 44px high. `-primary` is
-  filled ink, one per screen. `-danger` is filled red, in confirm dialogs only.
-- **Text buttons** (`.text-button`): underlined words for row actions (Mark paid,
-  Edit, Delete). The tap area is 44px high, and Delete
-  sits apart at the right edge.
-- **Chips** (`.chip`): square-cornered toggles; filled ink when on.
+  filled with the accent, one per screen. `-soft` is the tinted Mark paid or Mark
+  renewed button. `-danger` is filled red, in confirm dialogs only.
+- **Icon buttons** (`.icon-button`): 44px, Edge outline, for the cancel link, undo,
+  edit and delete on an item. Each has a `title` and an `aria-label` naming the item.
+- **Text buttons** (`.text-button`): underlined words, for undo in the notice and
+  going back on the sign-in screen.
+- **Chips** (`.chip`): square-cornered toggles; filled with the accent when on.
 - **Fields**: label above, 1.5px edge, full ink ring on focus.
-- **Tab bar**: icon over a word. The active tab is bold ink with a 3px rule on top.
+- **Tab bar**: icon over a word. The active tab is bold accent with a 3px rule on top.
 - **Empty state**: one plain sentence in a dashed box.
 - **Sheet** (`Modal`): bottom sheet on phones, centred from 560px up.
-- **Icons**: one line-drawn set (`icons.tsx`), used for the tabs, Add, the test
-  email and close. Row actions stay words.
+- **Icons**: one line-drawn set (`icons.tsx`), used for the tabs, item actions, and
+  beside the words on Add, Mark paid, email and passkey buttons.
 
 Layout is one column, 560px at most, edge to edge with a 20px gutter. From 640px
 wide the column gets a hairline on each side.
@@ -170,6 +183,6 @@ em dashes.
 ## 8. Don'ts
 
 - Don't give an item box a shadow or a fill, nest boxes, or put totals in tiles.
-- Don't add an accent colour, a gradient, a shadow or a status pill.
-- Don't add an icon without its word (the close cross is the one exception).
+- Don't add a second accent colour, a gradient, a shadow or a status pill.
+- Don't use an icon alone outside an item's own tools and the close cross.
 - Don't use yellow or red as decoration.

@@ -1,5 +1,5 @@
 :root {
-  /* Light theme. Ink on white; the only hues are --due and --late. */
+  /* Light theme. Ink on white, one accent, and status hues. */
   --bg: #ffffff;
   --surface-2: #f3f3f1;
   --text: #17181a;
@@ -9,8 +9,15 @@
   --edge: #c4c4c1;
   /* Input and chip edges: 3:1 against --bg (WCAG 1.4.11). */
   --field: #85878d;
-  /* Text on an ink fill (primary button, active chip, undo notice). */
+  /* Text on an ink fill (the undo notice). */
   --on-ink: #ffffff;
+
+  /* The app's own colour: actions, current tab, payments made. */
+  --accent: #0b6b4b;
+  --accent-soft: #e0f1e9;
+  --on-accent: #ffffff;
+  --ok: #0b6b4b;
+  --ok-soft: #e0f1e9;
 
   --due: #ffd84a;
   --on-due: #17181a;
@@ -41,7 +48,7 @@
     sans-serif;
 
   color-scheme: light dark;
-  accent-color: var(--text);
+  accent-color: var(--accent);
   font-family: var(--sans);
   font-size: 16px;
   line-height: 1.4;
@@ -59,6 +66,11 @@
     --edge: #505359;
     --field: #7b7e85;
     --on-ink: #1b1c1e;
+    --accent: #5fcf9f;
+    --accent-soft: #1d3a2e;
+    --on-accent: #10231b;
+    --ok: #5fcf9f;
+    --ok-soft: #1d3a2e;
     --late: #f0634e;
     --on-late: #1b1c1e;
     --late-text: #ff806c;

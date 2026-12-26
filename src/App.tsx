@@ -25,7 +25,7 @@ function AppShell() {
         <div className={styles.syncBanner} role="alert">
           <span>{syncError}</span>
           <button
-            className="icon-button"
+            className="icon-button icon-button-plain"
             onClick={dismissSyncError}
             aria-label="Dismiss"
           >
