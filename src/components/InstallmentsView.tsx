@@ -10,6 +10,7 @@ import { useAppData } from '../state/useAppData';
 import type { Installment } from '../types';
 import { ConfirmDialog } from './ConfirmDialog';
 import { InstallmentForm } from './InstallmentForm';
+import { PlusIcon } from './icons';
 import { ItemRow } from './ItemRow';
 import { Modal } from './Modal';
 import { PaymentProgress } from './PaymentProgress';
@@ -73,7 +74,7 @@ export function InstallmentsView({ leadDays }: { leadDays: number }) {
       <div className="view-header">
         <h1>Installments</h1>
         <button className="button button-primary" onClick={openAdd}>
-          Add
+          <PlusIcon size={18} /> Add
         </button>
       </div>
 

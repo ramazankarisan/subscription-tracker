@@ -20,6 +20,7 @@ import { isDemo } from '../lib/demo';
 import { useAppData } from '../state/useAppData';
 import type { AppData } from '../types';
 import { ConfirmDialog } from './ConfirmDialog';
+import { MailIcon } from './icons';
 import styles from './SettingsView.module.css';
 
 type PasskeyState = 'idle' | 'working' | 'error';
@@ -393,6 +394,7 @@ export function SettingsView() {
           onClick={handleTestSend}
           disabled={testState === 'sending'}
         >
+          <MailIcon size={18} />
           {testState === 'sending' ? 'Sending…' : 'Send test email'}
         </button>
         {testMessage && (

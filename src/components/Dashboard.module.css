@@ -34,6 +34,10 @@
   padding: 16px var(--space-xl);
 }
 
+.testEmail {
+  margin-top: 10px;
+}
+
 .firstRun {
   padding: 0 var(--space-xl);
 }

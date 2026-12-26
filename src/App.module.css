@@ -16,7 +16,7 @@
 
 .main {
   flex: 1;
-  padding-bottom: calc(84px + env(safe-area-inset-bottom));
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
 }
 
 .demo {

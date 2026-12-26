@@ -8,6 +8,7 @@ import { formatCurrency } from '../lib/format';
 import { useAppData } from '../state/useAppData';
 import type { BillingCycle, Subscription } from '../types';
 import { ConfirmDialog } from './ConfirmDialog';
+import { PlusIcon } from './icons';
 import { ItemRow } from './ItemRow';
 import { Modal } from './Modal';
 import { SubscriptionForm } from './SubscriptionForm';
@@ -77,7 +78,7 @@ export function SubscriptionsView({ leadDays }: { leadDays: number }) {
       <div className="view-header">
         <h1>Subscriptions</h1>
         <button className="button button-primary" onClick={openAdd}>
-          Add
+          <PlusIcon size={18} /> Add
         </button>
       </div>
 

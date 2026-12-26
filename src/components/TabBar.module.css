@@ -15,14 +15,19 @@
 .tab {
   /* Width follows the label, so the long ones fit without shrinking. */
   flex: 1 1 auto;
-  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 62px;
   margin-top: -1px;
-  padding: 0 6px;
+  padding: 6px 6px 8px;
   color: var(--text-muted);
   background: none;
   border: none;
   border-top: 3px solid transparent;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   transition: color 0.15s;

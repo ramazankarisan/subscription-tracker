@@ -28,10 +28,12 @@
 }
 
 .empty-state {
-  margin: 0;
-  padding: 20px var(--space-xl);
+  margin: 0 var(--space-xl) 16px;
+  padding: 28px 20px;
+  text-align: center;
   color: var(--text-muted);
-  border-block: 1px solid var(--line);
+  border: 1.5px dashed var(--field);
+  border-radius: var(--radius);
 }
 
 /* Muted info paragraph, shared by Dashboard, Settings and sign-in. */

@@ -12,6 +12,7 @@ import { monthlyEquivalent } from '../lib/money';
 import { getDueItems, type DueItem } from '../lib/reminders';
 import { useAppData } from '../state/useAppData';
 import type { TabId } from './TabBar';
+import { MailIcon } from './icons';
 import { ItemRow } from './ItemRow';
 import { useMarkDone } from './useMarkDone';
 import styles from './Dashboard.module.css';
@@ -174,10 +175,11 @@ export function Dashboard({
                 ` The test goes to ${userEmail}.`}
             </p>
             <button
-              className="text-button"
+              className={`button button-block ${styles.testEmail}`}
               onClick={handleSendNow}
               disabled={sendState === 'sending'}
             >
+              <MailIcon size={18} />
               {sendState === 'sending' ? 'Sending…' : 'Send a test email'}
             </button>
             {sendState === 'error' && (

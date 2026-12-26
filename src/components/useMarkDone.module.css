@@ -2,7 +2,7 @@
 .region {
   position: fixed;
   left: 50%;
-  bottom: calc(66px + env(safe-area-inset-bottom));
+  bottom: calc(74px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
   width: min(536px, calc(100% - 24px));
   z-index: var(--z-nav);

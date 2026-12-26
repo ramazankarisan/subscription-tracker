@@ -143,9 +143,11 @@ ink bar.
   Edit, Delete). The tap area is about 40px high.
 - **Chips** (`.chip`): square-cornered toggles; filled ink when on.
 - **Fields**: label above, 1.5px edge, full ink ring on focus.
-- **Tab bar**: words only. The active tab is bold with a 3px ink rule on top.
+- **Tab bar**: icon over a word. The active tab is bold ink with a 3px rule on top.
+- **Empty state**: one plain sentence in a dashed box.
 - **Sheet** (`Modal`): bottom sheet on phones, centred from 560px up.
-- **Icons**: only the close cross. Everything else is a word.
+- **Icons**: one line-drawn set (`icons.tsx`), used for the tabs, Add, the test
+  email and close. Row actions stay words.
 
 Layout is one column, 560px at most, edge to edge with a 20px gutter. From 640px
 wide the column gets a hairline on each side.
@@ -165,5 +167,5 @@ em dashes.
 
 - Don't wrap items in cards or put totals in tiles.
 - Don't add an accent colour, a gradient, a shadow or a status pill.
-- Don't add an icon where a word fits.
+- Don't add an icon without its word (the close cross is the one exception).
 - Don't use yellow or red as decoration.
