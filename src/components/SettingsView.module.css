@@ -19,6 +19,13 @@
   width: 100%;
 }
 
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
 .short input {
   max-width: 96px;
 }

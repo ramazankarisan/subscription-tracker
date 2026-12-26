@@ -61,7 +61,7 @@
 /* Quiet underlined action. The padding is tap area; the negative margin keeps
    the label on the text edge. */
 .text-button {
-  padding: 11px 5px;
+  padding: 13px 5px;
   margin: 0 -5px;
   font-size: 14px;
   font-weight: 500;

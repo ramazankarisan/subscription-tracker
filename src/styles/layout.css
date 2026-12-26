@@ -24,7 +24,12 @@
   display: flex;
   flex-wrap: wrap;
   column-gap: 10px;
-  margin: 2px 0 -10px;
+  margin: 1px 0 -12px;
+}
+
+/* Delete sits apart, so it isn't tapped by accident. */
+.row-actions .text-button-danger {
+  margin-left: auto;
 }
 
 .empty-state {
@@ -43,6 +48,8 @@
   font-size: 14px;
   line-height: 1.5;
   color: var(--text-muted);
+  /* Notes are user text: a pasted link must wrap, not widen the page. */
+  overflow-wrap: anywhere;
 }
 
 .visually-hidden {

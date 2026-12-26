@@ -16,7 +16,8 @@
 
 .main {
   flex: 1;
-  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+  /* Clears the tab bar plus the undo notice above it. */
+  padding-bottom: calc(146px + env(safe-area-inset-bottom));
 }
 
 .demo {
@@ -28,6 +29,10 @@
 }
 
 .syncBanner {
+  /* Stays in view when a write fails further down the page. */
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
   display: flex;
   align-items: center;
   justify-content: space-between;

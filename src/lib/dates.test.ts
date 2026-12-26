@@ -92,7 +92,7 @@ describe('relativeDayLabel', () => {
     expect(relativeDayLabel('2026-07-02')).toBe('Tomorrow');
     expect(relativeDayLabel('2026-06-30')).toBe('Yesterday');
     expect(relativeDayLabel('2026-07-06')).toBe('in 5 days');
-    expect(relativeDayLabel('2026-06-28')).toBe('3 days ago');
+    expect(relativeDayLabel('2026-06-28')).toBe('3 days late');
   });
 });
 

@@ -104,6 +104,7 @@ export function SubscriptionsView({ leadDays }: { leadDays: number }) {
                 <button
                   className="text-button"
                   onClick={() => renew(subscription)}
+                  aria-label={`Mark renewed: ${subscription.name}`}
                   title="Advance to the next renewal date"
                 >
                   Mark renewed
@@ -114,10 +115,10 @@ export function SubscriptionsView({ leadDays }: { leadDays: number }) {
                     href={subscription.cancelUrl}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label={`Open cancel page for ${subscription.name}`}
-                    title="Open cancel page"
+                    aria-label={`Open cancel link for ${subscription.name}`}
+                    title="Open cancel link"
                   >
-                    Cancel page
+                    Cancel link
                   </a>
                 )}
                 <button
@@ -147,7 +148,7 @@ export function SubscriptionsView({ leadDays }: { leadDays: number }) {
 
       {isFormOpen && (
         <Modal
-          title={editing ? 'Edit subscription' : 'Add subscription'}
+          title={editing ? 'Edit subscription' : 'Add a subscription'}
           onClose={closeForm}
           closeOnBackdrop={false}
           initialFocus="first-field"

@@ -142,7 +142,7 @@ export function formatDayAhead(days: number): string {
   });
 }
 
-/** A short relative phrase: "Today", "Tomorrow", "in 5 days", "3 days ago". */
+/** A short relative phrase: "Today", "Tomorrow", "in 5 days", "3 days late". */
 export function relativeDayLabel(iso: string): string {
   const days = daysUntil(iso);
   if (days === 0) {
@@ -157,5 +157,5 @@ export function relativeDayLabel(iso: string): string {
   if (days > 1) {
     return `in ${days} days`;
   }
-  return `${Math.abs(days)} days ago`;
+  return `${Math.abs(days)} days late`;
 }

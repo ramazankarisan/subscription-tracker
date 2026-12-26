@@ -19,6 +19,15 @@ import styles from './Dashboard.module.css';
 
 type SendState = 'idle' | 'sending' | 'sent' | 'error';
 
+function nothingDueLabel(leadDays: number): string {
+  if (leadDays === 0) {
+    return 'Nothing due today.';
+  }
+  return leadDays === 1
+    ? 'Nothing due today or tomorrow.'
+    : `Nothing due in the next ${leadDays} days.`;
+}
+
 export function Dashboard({
   onNavigate,
 }: {
@@ -63,6 +72,7 @@ export function Dashboard({
   );
 
   const emailReady = Boolean(settings.recipientEmail);
+  const remindersOff = settings.reminderOffsets.length === 0;
 
   const handleSendNow = async () => {
     setSendState('sending');
@@ -98,7 +108,7 @@ export function Dashboard({
               className="button"
               onClick={() => onNavigate('installments')}
             >
-              Add a plan
+              Add an installment plan
             </button>
           </div>
         </div>
@@ -115,11 +125,7 @@ export function Dashboard({
       </div>
 
       {dueItems.length === 0 ? (
-        <p className="empty-state">
-          {leadDays === 0
-            ? 'Nothing due today.'
-            : `Nothing due in the next ${leadDays} days.`}
-        </p>
+        <p className="empty-state">{nothingDueLabel(leadDays)}</p>
       ) : (
         <ul className="row-list">
           {dueItems.map((item) => (
@@ -165,12 +171,14 @@ export function Dashboard({
           </button>
         ) : sendState === 'sent' ? (
           <p className="status" role="status">
-            Test email sent to {userEmail}. Reminders are on.
+            Test email sent to {userEmail}.
           </p>
         ) : (
           <>
             <p className="hint">
-              Reminders go to {settings.recipientEmail}.
+              {remindersOff
+                ? 'Reminder emails are off. Turn them on in Settings.'
+                : `Reminders go to ${settings.recipientEmail}.`}
               {settings.recipientEmail !== userEmail &&
                 ` The test goes to ${userEmail}.`}
             </p>

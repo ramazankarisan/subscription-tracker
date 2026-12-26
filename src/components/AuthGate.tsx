@@ -94,9 +94,6 @@ function SignIn() {
     } else {
       setStage('code');
       setState('idle');
-      setMessage(
-        `We emailed a 6-digit code to ${trimmedEmail}. Check spam if it's not there.`,
-      );
     }
   };
 
@@ -158,7 +155,7 @@ function SignIn() {
             </label>
             <button
               type="submit"
-              className="button button-primary button-block"
+              className={`button button-block ${passkeysSupported() ? '' : 'button-primary'}`}
               disabled={state === 'sending' || !email}
             >
               {state === 'sending' ? 'Sending…' : 'Email me a code'}
@@ -167,9 +164,10 @@ function SignIn() {
         </>
       ) : (
         <>
-          <p className="hint">
-            Enter the code from the email. On iPhone, typing the code works in
-            the installed app (the link often doesn't).
+          <p className="hint" role="status">
+            We sent a code to {email.trim()}. Check spam if it's not there. Type
+            it here, because the link in the email may not open the installed
+            app.
           </p>
           <form onSubmit={verifyCode} className="form">
             <label className="field">
@@ -197,18 +195,6 @@ function SignIn() {
               {state === 'sending' ? 'Signing in…' : 'Sign in'}
             </button>
           </form>
-          <button
-            type="button"
-            className="text-button"
-            onClick={() => {
-              setStage('email');
-              setCode('');
-              setState('idle');
-              setMessage('');
-            }}
-          >
-            Use a different email
-          </button>
         </>
       )}
 
@@ -220,6 +206,21 @@ function SignIn() {
         >
           {message}
         </p>
+      )}
+
+      {stage === 'code' && (
+        <button
+          type="button"
+          className="text-button"
+          onClick={() => {
+            setStage('email');
+            setCode('');
+            setState('idle');
+            setMessage('');
+          }}
+        >
+          Change email or get a new code
+        </button>
       )}
     </Centered>
   );

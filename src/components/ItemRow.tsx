@@ -26,13 +26,26 @@ interface ItemRowProps {
 
 function toneClass(dueDate: string | null, leadDays: number): string {
   if (dueDate === null) {
-    return '';
+    return styles.finished;
   }
   const days = daysUntil(dueDate);
   if (days < 0) {
     return styles.late;
   }
   return days <= leadDays ? styles.due : '';
+}
+
+/** Past this, a day and month alone could be read as the wrong year. */
+const FAR_DAYS = 300;
+
+function whenLabel(dueDate: string | null): string {
+  if (dueDate === null) {
+    return 'Nothing left to pay';
+  }
+  const relative = relativeDayLabel(dueDate);
+  return Math.abs(daysUntil(dueDate)) > FAR_DAYS
+    ? `${formatDate(dueDate)}, ${relative}`
+    : relative;
 }
 
 function DateBlock({ iso }: { iso: string }) {
@@ -70,11 +83,7 @@ export function ItemRow({
           <span className={styles.amount}>{amount}</span>
         </div>
         <div className={`${styles.line} ${styles.meta}`}>
-          <span className={styles.when}>
-            {dueDate === null
-              ? 'Nothing left to pay'
-              : relativeDayLabel(dueDate)}
-          </span>
+          <span className={styles.when}>{whenLabel(dueDate)}</span>
           {amountNote && <span>{amountNote}</span>}
         </div>
         {children}

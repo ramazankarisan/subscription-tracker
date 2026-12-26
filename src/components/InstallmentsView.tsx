@@ -111,11 +111,14 @@ export function InstallmentsView({ leadDays }: { leadDays: number }) {
                   paid={installment.paidPayments}
                   total={installment.totalPayments}
                 />
-                <p className="hint">
-                  {installment.paidPayments} of {installment.totalPayments} paid
-                  {!isComplete &&
-                    `, ${formatCurrency(remainingAmount, installment.currency)} to go`}
-                </p>
+                {!isComplete && (
+                  <p className="hint">
+                    {installment.paidPayments} of {installment.totalPayments}{' '}
+                    paid,{' '}
+                    {formatCurrency(remainingAmount, installment.currency)} to
+                    go
+                  </p>
+                )}
                 {installment.notes && (
                   <p className="hint">{installment.notes}</p>
                 )}
@@ -124,6 +127,7 @@ export function InstallmentsView({ leadDays }: { leadDays: number }) {
                     <button
                       className="text-button"
                       onClick={() => pay(installment)}
+                      aria-label={`Mark paid: ${installment.name}`}
                       title="Mark the next payment as paid"
                     >
                       Mark paid
@@ -136,10 +140,10 @@ export function InstallmentsView({ leadDays }: { leadDays: number }) {
                         dismiss();
                         markInstallmentUnpaid(installment.id);
                       }}
-                      aria-label={`Undo last payment for ${installment.name}`}
+                      aria-label={`Undo payment for ${installment.name}`}
                       title="Undo last payment"
                     >
-                      Undo
+                      Undo payment
                     </button>
                   )}
                   <button
@@ -170,7 +174,7 @@ export function InstallmentsView({ leadDays }: { leadDays: number }) {
 
       {isFormOpen && (
         <Modal
-          title={editing ? 'Edit installment' : 'Add installment'}
+          title={editing ? 'Edit plan' : 'Add a plan'}
           onClose={closeForm}
           closeOnBackdrop={false}
           initialFocus="first-field"
@@ -185,7 +189,7 @@ export function InstallmentsView({ leadDays }: { leadDays: number }) {
 
       {pendingDelete && (
         <ConfirmDialog
-          title="Delete installment"
+          title="Delete plan"
           message={`Delete “${pendingDelete.name}”? This can't be undone.`}
           confirmLabel="Delete"
           danger

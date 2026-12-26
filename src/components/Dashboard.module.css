@@ -1,5 +1,4 @@
 .action {
-  min-height: 40px;
   margin-top: 10px;
   font-size: 14px;
 }
@@ -32,6 +31,10 @@
 
 .reminders {
   padding: 16px var(--space-xl);
+}
+
+.reminders :global(.status) {
+  margin-top: 8px;
 }
 
 .testEmail {

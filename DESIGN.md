@@ -112,8 +112,7 @@ Tokens live in `src/index.css`. Light and dark are peers, driven by
 **The Colour Means Something Rule.** Yellow is due soon. Red is overdue, failed or
 destructive. Nothing else gets a hue: no brand colour, no success green, no tints.
 
-**The Say It Too Rule.** A coloured block always has the words beside it ("In 2
-days", "Yesterday"). Colour is never the only signal.
+**The Say It Too Rule.** A coloured block always has the words beside it ("In 2 days", "3 days late"). Colour is never the only signal.
 
 ## 3. Typography
 
@@ -140,7 +139,8 @@ ink bar.
 - **Buttons** (`.button`): 1.5px ink outline, 6px radius, 44px high. `-primary` is
   filled ink, one per screen. `-danger` is filled red, in confirm dialogs only.
 - **Text buttons** (`.text-button`): underlined words for row actions (Mark paid,
-  Edit, Delete). The tap area is about 40px high.
+  Edit, Delete). The tap area is 44px high, and Delete
+  sits apart at the right edge.
 - **Chips** (`.chip`): square-cornered toggles; filled ink when on.
 - **Fields**: label above, 1.5px edge, full ink ring on focus.
 - **Tab bar**: icon over a word. The active tab is bold ink with a 3px rule on top.

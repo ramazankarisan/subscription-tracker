@@ -66,8 +66,21 @@
 }
 
 .meta {
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 0;
   color: var(--text-muted);
   font-size: 14px;
+}
+
+.meta span {
+  white-space: nowrap;
+}
+
+/* A finished plan's amount is history, not something to pay. */
+.finished .amount {
+  font-weight: 400;
+  color: var(--text-muted);
 }
 
 .when {

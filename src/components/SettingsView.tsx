@@ -272,7 +272,11 @@ export function SettingsView() {
       </div>
 
       <div className={styles.group}>
-        <h2>Home</h2>
+        <h2>Due soon</h2>
+        <p className="hint">
+          Home lists what is due inside this window, and your lists mark it
+          yellow. It does not change your emails.
+        </p>
         <label className={`field ${styles.short}`}>
           <span>Show anything due within (days)</span>
           <input
@@ -347,55 +351,70 @@ export function SettingsView() {
           closed. Reminders go to your account email unless you change it here.
         </p>
 
-        <label className="field">
-          <span>Send reminders to</span>
-          <input
-            type="email"
-            value={recipientDraft}
-            onChange={(event) => {
-              setRecipientDraft(event.target.value);
-              setRecipientError('');
-            }}
-            onBlur={commitRecipient}
-            placeholder={userEmail || 'you@example.com'}
-            aria-invalid={recipientError !== ''}
-            aria-describedby={recipientError ? 'recipient-error' : undefined}
-          />
-        </label>
-        {recipientError && (
-          <p id="recipient-error" className="status status-error" role="alert">
-            {recipientError}
-          </p>
-        )}
+        <div className={styles.stack}>
+          <label className="field">
+            <span>Send reminders to</span>
+            <input
+              type="email"
+              value={recipientDraft}
+              onChange={(event) => {
+                setRecipientDraft(event.target.value);
+                setRecipientError('');
+              }}
+              onBlur={commitRecipient}
+              placeholder={userEmail || 'you@example.com'}
+              aria-invalid={recipientError !== ''}
+              aria-describedby={recipientError ? 'recipient-error' : undefined}
+            />
+          </label>
+          {recipientError && (
+            <p
+              id="recipient-error"
+              className="status status-error"
+              role="alert"
+            >
+              {recipientError}
+            </p>
+          )}
+        </div>
 
-        <span className="field-label">Remind me</span>
-        <div className="chip-row">
-          {OFFSET_CHOICES.map((choice) => {
-            const active = settings.reminderOffsets.includes(choice.value);
-            return (
-              <button
-                key={choice.value}
-                type="button"
-                className={`chip ${active ? 'chip-active' : ''}`}
-                aria-pressed={active}
-                onClick={() => toggleOffset(choice.value)}
-              >
-                {choice.label}
-              </button>
-            );
-          })}
+        <div className={styles.stack} role="group" aria-labelledby="remind-me">
+          <span className="field-label" id="remind-me">
+            Remind me
+          </span>
+          <div className="chip-row">
+            {OFFSET_CHOICES.map((choice) => {
+              const active = settings.reminderOffsets.includes(choice.value);
+              return (
+                <button
+                  key={choice.value}
+                  type="button"
+                  className={`chip ${active ? 'chip-active' : ''}`}
+                  aria-pressed={active}
+                  onClick={() => toggleOffset(choice.value)}
+                >
+                  {choice.label}
+                </button>
+              );
+            })}
+          </div>
+          {settings.reminderOffsets.length === 0 && (
+            <p className="status">
+              No reminder emails will be sent. Pick at least one day.
+            </p>
+          )}
         </div>
 
         <p className="hint">
           The test email goes to your sign-in address, {userEmail}.
         </p>
         <button
-          className="button"
+          className="button button-block"
           onClick={handleTestSend}
           disabled={testState === 'sending'}
         >
           <MailIcon size={18} />
-          {testState === 'sending' ? 'Sending…' : 'Send test email'}
+          {testState === 'sending' ? 'Sending…' : 'Send a test email'}
         </button>
         {testMessage && (
           <p
@@ -410,17 +429,18 @@ export function SettingsView() {
       <div className={styles.group}>
         <h2>Backup</h2>
         <p className="hint">
-          Export a copy of your data, or restore it from a previous backup.
+          Save a copy of your data as a file. Restoring one replaces everything
+          in the app.
         </p>
         <div className="button-pair">
           <button className="button" onClick={handleExport}>
-            Export JSON
+            Save a backup
           </button>
           <button
             className="button"
             onClick={() => fileInputRef.current?.click()}
           >
-            Import JSON
+            Restore a backup
           </button>
           <input
             ref={fileInputRef}
