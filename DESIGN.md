@@ -7,6 +7,7 @@ colors:
   text: '#17181a'
   text-muted: '#5d5f65'
   line: '#e3e3e1'
+  edge: '#c4c4c1'
   field: '#85878d'
   due: '#ffd84a'
   late: '#c9301c'
@@ -17,6 +18,7 @@ colors:
   text-dark: '#f3f3f1'
   text-muted-dark: '#a8aab0'
   line-dark: '#37393d'
+  edge-dark: '#505359'
   field-dark: '#7b7e85'
   late-dark: '#f0634e'
   late-text-dark: '#ff806c'
@@ -88,7 +90,7 @@ spacing:
 
 **North star: "Day by day".** The app reads like a wall calendar. Each row opens
 with its due date as a block (weekday, day, month), then the name and the amount.
-Ink on white, one continuous list, no cards. When nothing is due the screen has
+Ink on white, one outlined box per item. When nothing is due the screen has
 no colour at all, so yellow or red always means something.
 
 The app is opened for seconds, often from a home-screen icon. Home answers "what's
@@ -102,7 +104,9 @@ Tokens live in `src/index.css`. Light and dark are peers, driven by
 - **Ink** (`--text`) on **white** (`--bg`): text, primary buttons, the active
   tab, active chips, payment boxes, the undo notice. Ink is the accent.
 - **Muted** (`--text-muted`): secondary text. Never below 4.5:1.
-- **Line** (`--line`): 1px rules between rows and sections.
+- **Line** (`--line`): 1px rules between sections.
+- **Edge** (`--edge`): the outline of a list item. Stronger than Line, so items read
+  as separate at a glance.
 - **Field** (`--field`): input and chip edges, held to 3:1.
 - **Due yellow** (`--due`): fill of a date block due inside the reminder window.
   Always with `--on-due` ink text, in both themes. Also text selection.
@@ -125,13 +129,13 @@ share the next step (17px, 600). Everything else is 14px.
 
 ## 4. Elevation
 
-None. No shadows, no blur, no raised surfaces. Rows and sections are divided by
-Line. A sheet covers the page over a plain backdrop; the undo notice is a solid
+None. No shadows, no blur, no raised surfaces. Items are separated by an outline and
+a 12px gap, sections by Line. A sheet covers the page over a plain backdrop; the undo notice is a solid
 ink bar.
 
 ## 5. Components
 
-- **Item row** (`ItemRow`): 56px date column, then name and amount on one line,
+- **Item row** (`ItemRow`): 1.5px Edge outline, 6px radius, no fill. 54px date column, then name and amount on one line,
   when and cycle on the next, then notes, progress and actions. Used by Home and
   both lists. A paid-off plan shows "Paid" in place of the date.
 - **Payment progress** (`PaymentProgress`): one box per payment, filled when paid.
@@ -165,7 +169,7 @@ em dashes.
 
 ## 8. Don'ts
 
-- Don't wrap items in cards or put totals in tiles.
+- Don't give an item box a shadow or a fill, nest boxes, or put totals in tiles.
 - Don't add an accent colour, a gradient, a shadow or a status pill.
 - Don't add an icon without its word (the close cross is the one exception).
 - Don't use yellow or red as decoration.

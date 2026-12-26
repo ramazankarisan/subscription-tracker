@@ -8,7 +8,7 @@
   padding: 16px var(--space-xl);
   display: grid;
   gap: 8px;
-  border-bottom: 1px solid var(--line);
+  border-block: 1px solid var(--line);
 }
 
 .totals div {

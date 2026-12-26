@@ -5,6 +5,8 @@
   --text: #17181a;
   --text-muted: #5d5f65;
   --line: #e3e3e1;
+  /* Box around each list item. */
+  --edge: #c4c4c1;
   /* Input and chip edges: 3:1 against --bg (WCAG 1.4.11). */
   --field: #85878d;
   /* Text on an ink fill (primary button, active chip, undo notice). */
@@ -54,6 +56,7 @@
     --text: #f3f3f1;
     --text-muted: #a8aab0;
     --line: #37393d;
+    --edge: #505359;
     --field: #7b7e85;
     --on-ink: #1b1c1e;
     --late: #f0634e;

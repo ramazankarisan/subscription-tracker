@@ -1,9 +1,10 @@
 .row {
   display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
-  gap: 16px;
-  padding: 16px var(--space-xl);
-  border-top: 1px solid var(--line);
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 13px;
+  border: 1.5px solid var(--edge);
+  border-radius: var(--radius);
 }
 
 .date {

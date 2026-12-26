@@ -15,15 +15,16 @@
 
 .row-list {
   list-style: none;
+  display: grid;
+  gap: 12px;
   margin: 0;
-  padding: 0;
-  border-bottom: 1px solid var(--line);
+  padding: 0 var(--space-md) 16px;
 }
 
 .row-actions {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 10px;
+  column-gap: 9px;
   margin: 1px 0 -12px;
 }
 
@@ -59,4 +60,15 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* Keeps four row actions on one line on 360px phones. */
+@media (max-width: 385px) {
+  .row-actions {
+    column-gap: 5px;
+  }
+
+  .row-actions .text-button {
+    font-size: 13px;
+  }
 }
