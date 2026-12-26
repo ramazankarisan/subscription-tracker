@@ -135,7 +135,7 @@ ink bar.
   when and cycle on the next, then notes, progress and actions. Used by Home and
   both lists. A paid-off plan shows "Paid" in place of the date.
 - **Payment progress** (`PaymentProgress`): one box per payment, filled when paid.
-  Above 24 payments it becomes a plain bar. The row states the count in words.
+  Above 12 payments it becomes one solid bar. The row states the count in words.
 - **Buttons** (`.button`): 1.5px ink outline, 6px radius, 44px high. `-primary` is
   filled ink, one per screen. `-danger` is filled red, in confirm dialogs only.
 - **Text buttons** (`.text-button`): underlined words for row actions (Mark paid,
