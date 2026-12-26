@@ -20,7 +20,6 @@ import { isDemo } from '../lib/demo';
 import { useAppData } from '../state/useAppData';
 import type { AppData } from '../types';
 import { ConfirmDialog } from './ConfirmDialog';
-import { FingerprintIcon, MailIcon, TrashIcon } from './icons';
 import styles from './SettingsView.module.css';
 
 type PasskeyState = 'idle' | 'working' | 'error';
@@ -258,25 +257,22 @@ export function SettingsView() {
   };
 
   return (
-    <section className="view">
+    <section>
       <div className="view-header">
         <h1>Settings</h1>
       </div>
 
       <div className={styles.group}>
         <h2>Account</h2>
-        <p className="settings-hint">Signed in as {userEmail}.</p>
-        <button
-          className="button button-ghost"
-          onClick={() => setConfirmSignOut(true)}
-        >
+        <p className="hint">Signed in as {userEmail}.</p>
+        <button className="button" onClick={() => setConfirmSignOut(true)}>
           Sign out
         </button>
       </div>
 
       <div className={styles.group}>
-        <h2>Dashboard</h2>
-        <label className="field">
+        <h2>Home</h2>
+        <label className={`field ${styles.short}`}>
           <span>Show anything due within (days)</span>
           <input
             type="number"
@@ -293,7 +289,7 @@ export function SettingsView() {
       {supportsPasskeys && (
         <div className={styles.group}>
           <h2>Sign-in</h2>
-          <p className="settings-hint">
+          <p className="hint">
             Set up Face ID or Touch ID on this device so you can sign in without
             waiting for an email code. Your email code still works as a backup.
           </p>
@@ -310,11 +306,11 @@ export function SettingsView() {
                   </span>
                   <button
                     type="button"
-                    className="button button-ghost button-small"
+                    className="text-button"
                     onClick={() => setPendingDelete(passkey)}
                     aria-label={`Remove ${passkey.friendlyName || 'this device'}`}
                   >
-                    <TrashIcon size={16} />
+                    Remove
                   </button>
                 </li>
               ))}
@@ -322,21 +318,18 @@ export function SettingsView() {
           )}
 
           <button
-            className="button button-primary button-block"
+            className="button"
             onClick={handleEnrollPasskey}
             disabled={passkeyState === 'working'}
           >
-            <FingerprintIcon size={18} />
             {passkeyState === 'working'
               ? 'Setting up…'
               : 'Enable Face ID / Touch ID'}
           </button>
           {passkeyMessage && (
             <p
-              className={`email-status ${
-                passkeyState === 'error'
-                  ? 'email-status-error'
-                  : 'email-status-ok'
+              className={`status ${
+                passkeyState === 'error' ? 'status-error' : ''
               }`}
               role={passkeyState === 'error' ? 'alert' : 'status'}
             >
@@ -348,10 +341,9 @@ export function SettingsView() {
 
       <div className={styles.group}>
         <h2>Email reminders</h2>
-        <p className="settings-hint">
-          A daily job emails you before anything is due — even when the app is
-          closed. Reminders go to your account email unless you set another
-          address below.
+        <p className="hint">
+          SubTrack emails you before anything is due, even when the app is
+          closed. Reminders go to your account email unless you change it here.
         </p>
 
         <label className="field">
@@ -370,16 +362,12 @@ export function SettingsView() {
           />
         </label>
         {recipientError && (
-          <p
-            id="recipient-error"
-            className="email-status email-status-error"
-            role="alert"
-          >
+          <p id="recipient-error" className="status status-error" role="alert">
             {recipientError}
           </p>
         )}
 
-        <span className="field-label">Remind me…</span>
+        <span className="field-label">Remind me</span>
         <div className="chip-row">
           {OFFSET_CHOICES.map((choice) => {
             const active = settings.reminderOffsets.includes(choice.value);
@@ -397,22 +385,19 @@ export function SettingsView() {
           })}
         </div>
 
-        <p className="settings-hint">
+        <p className="hint">
           The test email goes to your sign-in address, {userEmail}.
         </p>
         <button
-          className="button button-primary button-block"
+          className="button"
           onClick={handleTestSend}
           disabled={testState === 'sending'}
         >
-          <MailIcon size={18} />
           {testState === 'sending' ? 'Sending…' : 'Send test email'}
         </button>
         {testMessage && (
           <p
-            className={`email-status ${
-              testState === 'error' ? 'email-status-error' : 'email-status-ok'
-            }`}
+            className={`status ${testState === 'error' ? 'status-error' : ''}`}
             role={testState === 'error' ? 'alert' : 'status'}
           >
             {testMessage}
@@ -422,15 +407,15 @@ export function SettingsView() {
 
       <div className={styles.group}>
         <h2>Backup</h2>
-        <p className="settings-hint">
+        <p className="hint">
           Export a copy of your data, or restore it from a previous backup.
         </p>
         <div className="button-pair">
-          <button className="button button-ghost" onClick={handleExport}>
+          <button className="button" onClick={handleExport}>
             Export JSON
           </button>
           <button
-            className="button button-ghost"
+            className="button"
             onClick={() => fileInputRef.current?.click()}
           >
             Import JSON
@@ -445,8 +430,8 @@ export function SettingsView() {
         </div>
         {importMessage && (
           <p
-            className={`email-status ${
-              importState === 'error' ? 'email-status-error' : 'email-status-ok'
+            className={`status ${
+              importState === 'error' ? 'status-error' : ''
             }`}
             role={importState === 'error' ? 'alert' : 'status'}
           >

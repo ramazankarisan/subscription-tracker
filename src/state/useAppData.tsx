@@ -84,7 +84,7 @@ interface AppDataContextValue {
 const AppDataContext = createContext<AppDataContextValue | null>(null);
 
 const SYNC_ERROR_MESSAGE =
-  "Couldn't save your last change to the server — check your connection and try again.";
+  "Couldn't save your last change to the server. Check your connection and try again.";
 const REFETCH_DEBOUNCE_MS = 300;
 
 function newId(): string {

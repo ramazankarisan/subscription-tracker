@@ -3,6 +3,8 @@ import {
   daysUntil,
   isValidIso,
   nextInstallmentDate,
+  calendarParts,
+  formatDayAhead,
   relativeDayLabel,
   rollForwardToFuture,
   todayIso,
@@ -60,6 +62,27 @@ describe('nextInstallmentDate', () => {
 
   it('is null once the plan is fully paid', () => {
     expect(nextInstallmentDate('2026-01-15', 12, 12, 1)).toBeNull();
+  });
+});
+
+describe('calendarParts', () => {
+  it('splits a date into the pieces of a calendar block', () => {
+    expect(calendarParts('2026-07-05')).toEqual({
+      weekday: 'Sun',
+      day: '5',
+      month: 'Jul',
+    });
+  });
+
+  it('stays readable for an unparseable date', () => {
+    expect(calendarParts('')).toEqual({ weekday: '', day: '–', month: '' });
+  });
+});
+
+describe('formatDayAhead', () => {
+  it('names the day that is n days from today', () => {
+    expect(formatDayAhead(7)).toMatch(/8/);
+    expect(formatDayAhead(7)).toMatch(/July/);
   });
 });
 

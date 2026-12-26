@@ -3,21 +3,15 @@
  */
 import { useState } from 'react';
 
-import { daysUntil, formatDate, relativeDayLabel } from '../lib/dates';
+import { daysUntil } from '../lib/dates';
 import { formatCurrency } from '../lib/format';
 import { useAppData } from '../state/useAppData';
 import type { BillingCycle, Subscription } from '../types';
 import { ConfirmDialog } from './ConfirmDialog';
+import { ItemRow } from './ItemRow';
 import { Modal } from './Modal';
 import { SubscriptionForm } from './SubscriptionForm';
 import { useMarkDone } from './useMarkDone';
-import {
-  CheckIcon,
-  EditIcon,
-  ExternalLinkIcon,
-  PlusIcon,
-  TrashIcon,
-} from './icons';
 
 const CYCLE_LABEL: Record<BillingCycle, string> = {
   weekly: 'week',
@@ -79,94 +73,72 @@ export function SubscriptionsView({ leadDays }: { leadDays: number }) {
   );
 
   return (
-    <section className="view">
+    <section>
       <div className="view-header">
         <h1>Subscriptions</h1>
         <button className="button button-primary" onClick={openAdd}>
-          <PlusIcon size={18} /> Add
+          Add
         </button>
       </div>
 
       {sorted.length === 0 ? (
         <p className="empty-state">
-          No subscriptions yet. Add one to start tracking renewal dates.
+          No subscriptions yet. Add the first one with its next renewal date.
         </p>
       ) : (
-        <ul className="card-list">
-          {sorted.map((subscription) => {
-            const days = daysUntil(subscription.nextRenewal);
-            const isDueSoon = days <= leadDays;
-            const isOverdue = days < 0;
-            return (
-              <li key={subscription.id} className="card">
-                <div className="card-main">
-                  <div className="card-title-row">
-                    <h2 className="card-title">{subscription.name}</h2>
-                    <span className="card-amount">
-                      {formatCurrency(subscription.cost, subscription.currency)}
-                      <small> {cycleSuffix(subscription)}</small>
-                    </span>
-                  </div>
-                  <p className="card-meta">
-                    Renews {formatDate(subscription.nextRenewal)}
-                    <span
-                      className={`pill ${
-                        isOverdue
-                          ? 'pill-overdue'
-                          : isDueSoon
-                            ? 'pill-soon'
-                            : 'pill-ok'
-                      }`}
-                    >
-                      {relativeDayLabel(subscription.nextRenewal)}
-                    </span>
-                  </p>
-                  {subscription.notes && (
-                    <p className="card-notes">{subscription.notes}</p>
-                  )}
-                </div>
-
-                <div className="card-actions">
-                  <button
-                    className="button button-small"
-                    onClick={() => renew(subscription)}
-                    title="Advance to the next renewal date"
+        <ul className="row-list">
+          {sorted.map((subscription) => (
+            <ItemRow
+              key={subscription.id}
+              dueDate={subscription.nextRenewal}
+              leadDays={leadDays}
+              name={subscription.name}
+              amount={formatCurrency(subscription.cost, subscription.currency)}
+              amountNote={cycleSuffix(subscription)}
+            >
+              {subscription.notes && (
+                <p className="hint">{subscription.notes}</p>
+              )}
+              <div className="row-actions">
+                <button
+                  className="text-button"
+                  onClick={() => renew(subscription)}
+                  title="Advance to the next renewal date"
+                >
+                  Mark renewed
+                </button>
+                {subscription.cancelUrl && (
+                  <a
+                    className="text-button"
+                    href={subscription.cancelUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Open cancel page for ${subscription.name}`}
+                    title="Open cancel page"
                   >
-                    <CheckIcon size={16} /> Mark renewed
-                  </button>
-                  {subscription.cancelUrl && (
-                    <a
-                      className="icon-button"
-                      href={subscription.cancelUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Open cancel page for ${subscription.name}`}
-                      title="Open cancel page"
-                    >
-                      <ExternalLinkIcon size={18} />
-                    </a>
-                  )}
-                  <button
-                    className="icon-button"
-                    onClick={() => openEdit(subscription)}
-                    aria-label={`Edit ${subscription.name}`}
-                  >
-                    <EditIcon size={18} />
-                  </button>
-                  <button
-                    className="icon-button icon-button-danger"
-                    onClick={() => {
-                      dismiss();
-                      setPendingDelete(subscription);
-                    }}
-                    aria-label={`Delete ${subscription.name}`}
-                  >
-                    <TrashIcon size={18} />
-                  </button>
-                </div>
-              </li>
-            );
-          })}
+                    Cancel page
+                  </a>
+                )}
+                <button
+                  className="text-button"
+                  onClick={() => openEdit(subscription)}
+                  aria-label={`Edit ${subscription.name}`}
+                >
+                  Edit
+                </button>
+                <button
+                  className="text-button text-button-danger"
+                  onClick={() => {
+                    dismiss();
+                    setPendingDelete(subscription);
+                  }}
+                  aria-label={`Delete ${subscription.name}`}
+                >
+                  Delete
+                </button>
+              </div>
+            </ItemRow>
+          ))}
         </ul>
       )}
 

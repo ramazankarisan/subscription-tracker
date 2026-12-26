@@ -1,18 +1,18 @@
 /**
- * Landing view: a distilled at-a-glance summary plus a "due soon & overdue"
- * list, and an unobtrusive test-email action. First-time users (no data yet)
+ * Landing view: what is due by the end of the reminder window (overdue
+ * included), then the running totals and an unobtrusive test-email action. First-time users (no data yet)
  * see a first-run panel with a clear next step instead of a false "all caught
  * up". This is what surfaces the "don't forget" information on open.
  */
 import { useState } from 'react';
 
-import { formatDate, relativeDayLabel } from '../lib/dates';
+import { formatDayAhead } from '../lib/dates';
 import { formatCurrency } from '../lib/format';
 import { monthlyEquivalent } from '../lib/money';
 import { getDueItems, type DueItem } from '../lib/reminders';
 import { useAppData } from '../state/useAppData';
 import type { TabId } from './TabBar';
-import { CardIcon, CheckIcon, InstallmentsIcon, MailIcon } from './icons';
+import { ItemRow } from './ItemRow';
 import { useMarkDone } from './useMarkDone';
 import styles from './Dashboard.module.css';
 
@@ -77,28 +77,27 @@ export function Dashboard({
 
   if (!hasData) {
     return (
-      <section className="view">
+      <section>
         <div className="view-header">
-          <h1>Home</h1>
+          <h1>Nothing tracked yet</h1>
         </div>
         <div className={styles.firstRun}>
-          <h2>Track what's about to charge you</h2>
           <p>
-            Add a subscription or an installment plan and SubTrack tells you
-            before each one is due — by email too, even when the app is closed.
+            Add a subscription or an installment plan. It shows up here before
+            it's due, and SubTrack emails you too.
           </p>
-          <div className={styles.firstRunActions}>
+          <div className="button-pair">
             <button
               className="button button-primary"
               onClick={() => onNavigate('subscriptions')}
             >
-              <CardIcon size={18} /> Add a subscription
+              Add a subscription
             </button>
             <button
-              className="button button-ghost"
+              className="button"
               onClick={() => onNavigate('installments')}
             >
-              <InstallmentsIcon size={18} /> Add a plan
+              Add a plan
             </button>
           </div>
         </div>
@@ -107,52 +106,26 @@ export function Dashboard({
   }
 
   return (
-    <section className="view">
+    <section>
       <div className="view-header">
-        <h1>Home</h1>
-      </div>
-
-      <div className={styles.summary}>
-        {subscriptions.length > 0 && (
-          <div className={styles.summaryStat}>
-            <span className={styles.statValue}>
-              {formatCurrency(monthlySpend, primaryCurrency)}
-            </span>
-            <span className={styles.statLabel}>
-              per month · {subscriptions.length} subscription
-              {subscriptions.length === 1 ? '' : 's'}
-            </span>
-          </div>
-        )}
-        {installments.length > 0 && (
-          <div className={styles.summaryStat}>
-            <span className={styles.statValue}>
-              {formatCurrency(remainingDebt, primaryCurrency)}
-            </span>
-            <span className={styles.statLabel}>
-              left to pay · {activeInstallments.length} plan
-              {activeInstallments.length === 1 ? '' : 's'}
-            </span>
-          </div>
-        )}
-      </div>
-
-      <div className={styles.sectionHeading}>
-        <h2>Due soon &amp; overdue</h2>
+        <h1>
+          {leadDays === 0 ? 'Due today' : `Due by ${formatDayAhead(leadDays)}`}
+        </h1>
       </div>
 
       {dueItems.length === 0 ? (
         <p className="empty-state">
           {leadDays === 0
-            ? "Nothing due today. You're all caught up."
-            : `Nothing due in the next ${leadDays} days. You're all caught up.`}
+            ? 'Nothing due today.'
+            : `Nothing due in the next ${leadDays} days.`}
         </p>
       ) : (
-        <ul className={styles.dueList}>
+        <ul className="row-list">
           {dueItems.map((item) => (
             <DueRow
               key={`${item.kind}-${item.id}`}
               item={item}
+              leadDays={leadDays}
               onDone={() =>
                 item.kind === 'subscription'
                   ? renew(item.subscription)
@@ -163,34 +136,52 @@ export function Dashboard({
         </ul>
       )}
 
-      <div className="email-box">
+      <dl className={styles.totals}>
+        {subscriptions.length > 0 && (
+          <div>
+            <dt>
+              {subscriptions.length} subscription
+              {subscriptions.length === 1 ? '' : 's'}, per month
+            </dt>
+            <dd>{formatCurrency(monthlySpend, primaryCurrency)}</dd>
+          </div>
+        )}
+        {installments.length > 0 && (
+          <div>
+            <dt>
+              {activeInstallments.length} plan
+              {activeInstallments.length === 1 ? '' : 's'}, left to pay
+            </dt>
+            <dd>{formatCurrency(remainingDebt, primaryCurrency)}</dd>
+          </div>
+        )}
+      </dl>
+
+      <div className={styles.reminders}>
         {!emailReady ? (
-          <button
-            className="button button-ghost button-block"
-            onClick={() => onNavigate('settings')}
-          >
-            <MailIcon size={18} /> Set up email reminders
+          <button className="button" onClick={() => onNavigate('settings')}>
+            Set up email reminders
           </button>
         ) : sendState === 'sent' ? (
-          <p className="email-status email-status-ok" role="status">
+          <p className="status" role="status">
             Test email sent to {userEmail}. Reminders are on.
           </p>
         ) : (
           <>
-            <p className="settings-hint">
-              Reminders are emailed to {settings.recipientEmail} automatically.
-              Send a test to {userEmail} to check it works:
+            <p className="hint">
+              Reminders go to {settings.recipientEmail}.
+              {settings.recipientEmail !== userEmail &&
+                ` The test goes to ${userEmail}.`}
             </p>
             <button
-              className="button button-ghost button-block"
+              className="text-button"
               onClick={handleSendNow}
               disabled={sendState === 'sending'}
             >
-              <MailIcon size={18} />
-              {sendState === 'sending' ? 'Sending…' : 'Send me a test email'}
+              {sendState === 'sending' ? 'Sending…' : 'Send a test email'}
             </button>
             {sendState === 'error' && (
-              <p className="email-status email-status-error" role="alert">
+              <p className="status status-error" role="alert">
                 {sendError}
               </p>
             )}
@@ -203,41 +194,46 @@ export function Dashboard({
   );
 }
 
-function DueRow({ item, onDone }: { item: DueItem; onDone: () => void }) {
-  const isOverdue = item.days < 0;
-  const pillClass = isOverdue ? 'pill-overdue' : 'pill-soon';
+function DueRow({
+  item,
+  leadDays,
+  onDone,
+}: {
+  item: DueItem;
+  leadDays: number;
+  onDone: () => void;
+}) {
   const isSubscription = item.kind === 'subscription';
   const name = isSubscription ? item.subscription.name : item.installment.name;
   const action = isSubscription ? 'Mark renewed' : 'Mark paid';
 
   return (
-    <li className={styles.dueRow}>
-      <div className={styles.dueIcon}>
-        {isSubscription ? (
-          <CardIcon size={18} />
-        ) : (
-          <InstallmentsIcon size={18} />
-        )}
-      </div>
-      <div className={styles.dueText}>
-        <span className={styles.dueName}>{name}</span>
-        <span className={styles.dueSub}>
-          {isSubscription
-            ? `Renews ${formatDate(item.dueDate)} · ${formatCurrency(item.subscription.cost, item.subscription.currency)}`
-            : `Payment ${item.paymentNumber}/${item.installment.totalPayments} · ${formatCurrency(item.installment.amountPerPayment, item.installment.currency)}`}
-        </span>
-        <button
-          type="button"
-          className={`button button-small ${styles.dueAction}`}
-          onClick={onDone}
-          aria-label={`${action}: ${name}`}
-        >
-          <CheckIcon size={14} /> {action}
-        </button>
-      </div>
-      <span className={`pill ${pillClass}`}>
-        {relativeDayLabel(item.dueDate)}
-      </span>
-    </li>
+    <ItemRow
+      dueDate={item.dueDate}
+      leadDays={leadDays}
+      name={name}
+      amount={
+        isSubscription
+          ? formatCurrency(item.subscription.cost, item.subscription.currency)
+          : formatCurrency(
+              item.installment.amountPerPayment,
+              item.installment.currency,
+            )
+      }
+      amountNote={
+        isSubscription
+          ? undefined
+          : `payment ${item.paymentNumber} of ${item.installment.totalPayments}`
+      }
+    >
+      <button
+        type="button"
+        className={`button ${styles.action}`}
+        onClick={onDone}
+        aria-label={`${action}: ${name}`}
+      >
+        {action}
+      </button>
+    </ItemRow>
   );
 }

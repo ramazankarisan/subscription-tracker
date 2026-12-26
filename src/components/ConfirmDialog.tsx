@@ -30,12 +30,7 @@ export function ConfirmDialog({
       <p className={styles.message}>{message}</p>
       <div className="form-actions">
         {/* Focus the safe action by default for a destructive prompt. */}
-        <button
-          type="button"
-          className="button button-ghost"
-          onClick={onCancel}
-          autoFocus
-        >
+        <button type="button" className="button" onClick={onCancel} autoFocus>
           {cancelLabel}
         </button>
         <button

@@ -11,7 +11,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { passkeysSupported, signInWithPasskey } from '../lib/passkeys';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import type { AuthedUser } from '../state/useAppData';
-import { BellIcon, FingerprintIcon, MailIcon } from './icons';
+import styles from './AuthGate.module.css';
 
 type LinkState = 'idle' | 'sending' | 'error';
 
@@ -120,40 +120,30 @@ function SignIn() {
 
   return (
     <Centered>
-      <div className="app-brand" style={{ marginBottom: 'var(--space-sm)' }}>
-        <BellIcon size={26} />
-        <span>SubTrack</span>
-      </div>
+      <h1>SubTrack</h1>
+      <p className={styles.lead}>
+        Know what is about to charge you, and what you still owe.
+      </p>
 
       {stage === 'email' ? (
         <>
           {passkeysSupported() && (
-            <div style={{ width: '100%', maxWidth: 320 }}>
+            <div>
               <button
                 type="button"
                 className="button button-primary button-block"
                 onClick={signInPasskey}
                 disabled={passkeyBusy}
               >
-                <FingerprintIcon size={18} />
                 {passkeyBusy ? 'Waiting…' : 'Sign in with Face ID / Touch ID'}
               </button>
-              <p
-                className="settings-hint"
-                style={{ textAlign: 'center', margin: 'var(--space-sm) 0' }}
-              >
-                or use your email
-              </p>
             </div>
           )}
-          <p className="settings-hint" style={{ textAlign: 'center' }}>
-            Sign in with a one-time email code — no password to remember.
+          <p className="hint">
+            {passkeysSupported() ? 'Or sign in' : 'Sign in'} with a code sent to
+            your email. There is no password.
           </p>
-          <form
-            onSubmit={sendCode}
-            className="form"
-            style={{ width: '100%', maxWidth: 320 }}
-          >
+          <form onSubmit={sendCode} className="form">
             <label className="field">
               <span>Email</span>
               <input
@@ -171,22 +161,17 @@ function SignIn() {
               className="button button-primary button-block"
               disabled={state === 'sending' || !email}
             >
-              <MailIcon size={18} />
               {state === 'sending' ? 'Sending…' : 'Email me a code'}
             </button>
           </form>
         </>
       ) : (
         <>
-          <p className="settings-hint" style={{ textAlign: 'center' }}>
+          <p className="hint">
             Enter the code from the email. On iPhone, typing the code works in
             the installed app (the link often doesn't).
           </p>
-          <form
-            onSubmit={verifyCode}
-            className="form"
-            style={{ width: '100%', maxWidth: 320 }}
-          >
+          <form onSubmit={verifyCode} className="form">
             <label className="field">
               <span>Code</span>
               <input
@@ -209,12 +194,12 @@ function SignIn() {
               className="button button-primary button-block"
               disabled={state === 'sending' || code.trim().length < 6}
             >
-              {state === 'sending' ? 'Verifying…' : 'Verify & sign in'}
+              {state === 'sending' ? 'Signing in…' : 'Sign in'}
             </button>
           </form>
           <button
             type="button"
-            className="button button-ghost button-small"
+            className="text-button"
             onClick={() => {
               setStage('email');
               setCode('');
@@ -229,9 +214,7 @@ function SignIn() {
 
       {message && (
         <p
-          className={`email-status ${
-            state === 'error' ? 'email-status-error' : 'email-status-ok'
-          }`}
+          className={`status ${state === 'error' ? 'status-error' : ''}`}
           role={state === 'error' ? 'alert' : 'status'}
           aria-live={state === 'error' ? 'assertive' : 'polite'}
         >
@@ -245,14 +228,8 @@ function SignIn() {
 function ConfigNeeded() {
   return (
     <Centered>
-      <div className="app-brand" style={{ marginBottom: 'var(--space-sm)' }}>
-        <BellIcon size={26} />
-        <span>SubTrack</span>
-      </div>
-      <p
-        className="settings-hint"
-        style={{ textAlign: 'center', maxWidth: 360 }}
-      >
+      <h1>SubTrack</h1>
+      <p className="hint">
         Backend not configured. Set <code>VITE_SUPABASE_URL</code> and{' '}
         <code>VITE_SUPABASE_PUBLISHABLE_KEY</code> (see{' '}
         <code>docs/supabase-setup.md</code>
@@ -264,19 +241,5 @@ function ConfigNeeded() {
 }
 
 function Centered({ children }: { children: ReactNode }) {
-  return (
-    <div
-      style={{
-        minHeight: '100dvh',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 'var(--space-md)',
-        padding: 'var(--space-2xl)',
-      }}
-    >
-      {children}
-    </div>
-  );
+  return <div className={styles.screen}>{children}</div>;
 }

@@ -1,0 +1,84 @@
+.row {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 16px;
+  padding: 16px var(--space-xl);
+  border-top: 1px solid var(--line);
+}
+
+.date {
+  align-self: start;
+  padding: 6px 0 7px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+  border-radius: var(--radius);
+}
+
+.date b {
+  display: block;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.due .date {
+  color: var(--on-due);
+  background: var(--due);
+}
+
+.late .date {
+  color: var(--on-late);
+  background: var(--late);
+}
+
+/* A finished plan has no date left to show. */
+.done {
+  padding-block: 4px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.name {
+  /* Let a long name wrap instead of pushing the amount off-screen. */
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: wrap;
+}
+
+.amount {
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.meta {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.when {
+  display: inline-block;
+}
+
+.when::first-letter {
+  text-transform: uppercase;
+}
+
+.late .when {
+  font-weight: 600;
+  color: var(--late-text);
+}

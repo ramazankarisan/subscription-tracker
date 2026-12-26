@@ -1,28 +1,29 @@
-/* Global design-system primitive: chips. Documented in DESIGN.md §5. */
+/* Global design-system primitive: chips (toggles). Documented in DESIGN.md §5. */
 .chip {
-  padding: 8px 12px;
-  font-size: 13px;
-  font-weight: 600;
+  min-height: 44px;
+  padding: 8px 13px;
+  font-size: 14px;
+  font-weight: 500;
   color: var(--text);
-  background: var(--surface, transparent);
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  background: none;
+  border: 1.5px solid var(--field);
+  border-radius: var(--radius);
   cursor: pointer;
   transition:
     background 0.15s,
+    color 0.15s,
     border-color 0.15s;
 }
 
-.chip:focus-visible {
-  outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+.chip:hover {
+  border-color: var(--text);
 }
 
 .chip-active {
-  color: var(--on-accent);
-  background: var(--accent);
-  border-color: var(--accent);
+  font-weight: 600;
+  color: var(--on-ink);
+  background: var(--text);
+  border-color: var(--text);
 }
 
 .chip-row {

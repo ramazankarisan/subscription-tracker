@@ -138,7 +138,7 @@ export function InstallmentForm({
       </div>
 
       {grandTotal > 0 && (
-        <p className="form-hint">
+        <p className="hint">
           Total plan value: {formatCurrency(grandTotal, 'EUR')}
         </p>
       )}
@@ -153,11 +153,7 @@ export function InstallmentForm({
       </label>
 
       <div className="form-actions">
-        <button
-          type="button"
-          className="button button-ghost"
-          onClick={onCancel}
-        >
+        <button type="button" className="button" onClick={onCancel}>
           Cancel
         </button>
         <button type="submit" className="button button-primary">
