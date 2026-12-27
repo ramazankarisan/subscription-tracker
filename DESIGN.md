@@ -54,7 +54,7 @@ typography:
     fontWeight: 700
   headline:
     fontFamily: "'Onest', system-ui, sans-serif"
-    fontSize: '1.1875rem'
+    fontSize: '1.0625rem'
     fontWeight: 700
     letterSpacing: '-0.02em'
   item:
@@ -94,21 +94,44 @@ spacing:
   lg: '16px'
   xl: '20px'
   2xl: '28px'
+components:
+  button:
+    backgroundColor: '{colors.surface-2}'
+    textColor: '{colors.text}'
+    typography: '{typography.control}'
+    rounded: '{rounded.base}'
+    padding: '9px 16px'
+    height: '44px'
+  button-primary:
+    backgroundColor: '{colors.text}'
+    textColor: '{colors.on-ink}'
+  button-danger:
+    backgroundColor: '{colors.late}'
+    textColor: '#ffffff'
+  chip-active:
+    backgroundColor: '{colors.text}'
+    textColor: '{colors.on-ink}'
+    rounded: '{rounded.base}'
+  item-tile:
+    textColor: '{colors.on-item}'
+    typography: '{typography.tile}'
+    rounded: '{rounded.base}'
+    size: '46px'
 ---
 
 # Design System: SubTrack
 
-## 1. Overview
+## Overview
 
-**North star: "Own colours".** Each subscription and plan is a box in a colour of
-its own, the same on Home and in the lists, so you know Netflix before you read it.
+**Creative North Star: "Own colours".** Each subscription and plan is a box in a
+colour of its own, the same on Home and in the lists, so you know Netflix before you read it.
 Everything around the boxes is ink on white and stays quiet.
 
 The app is opened for seconds, often from a home-screen icon. Home answers "how
 much, and by when?" in its first two lines ("Due by 2 January", "3 payments,
 €148.81 together"). Totals come after the list.
 
-## 2. Colors
+## Colors
 
 Tokens live in `src/index.css`. Light and dark are peers, driven by
 `prefers-color-scheme`.
@@ -133,28 +156,46 @@ Urgency is the solid button (due inside the window) and the red label (late).
 **The Say It Too Rule.** Colour is never the only signal: every row says "In 2 days",
 "3 days late" or "Paid off".
 
-Known limit: colours are worked out, not stored. Deleting an item can recolour one
-that had to give way to it.
+Known limit: colours are worked out, not stored. Adding, renaming, deleting or paying
+off an item can recolour one that shares its pick.
 
-## 3. Typography
+## Typography
 
 One family, **Onest**, self-hosted from `src/assets/fonts` (SIL OFL) and precached,
 so it works offline. Weights 400 to 700. Sizes are in rem and follow the reader's
 text size; the tab labels stop growing at 17px so four still fit. Hierarchy comes
-from size and weight, never from capitals.
+from size and weight, never from capitals. Amounts keep
+proportional figures: Onest's tabular 1 leaves a gap.
 
-## 4. Elevation
+## Layout
 
-None. No shadows, no blur. Boxes separate by fill and a 10px gap (14px side by
-side). A sheet covers the page over a plain backdrop; the undo notice is solid ink.
+One column up to 560px, with a 12px gutter for boxes and 20px for text. From 56.25em
+(900px) the navigation becomes a side menu, the lists take two columns, and Home puts
+the totals beside what is due. The limit is in em, so large text keeps the phone
+layout. The navigation comes before the content in reading and focus order.
 
-## 5. Components
+Spacing uses the scale above: 12px between boxes, 16px when they sit side by side.
+Rows wrap before they squeeze: at 200% text the price drops below the name.
+
+## Elevation & Depth
+
+None. No shadows, no blur. Boxes separate by fill and a gap. A sheet covers the page
+over a plain backdrop; the undo notice is solid ink.
+
+## Shapes
+
+Boxes 14px, controls and tiles 12px, sheets 20px, the late label 6px, payment pips
+4px. Edges are drawn only on fields, chips and empty states (dashed), and on every
+box, button and sheet in Windows high contrast mode.
+
+## Components
 
 - **Item row** (`ItemRow`): 14px radius box in the item's tint. Initial, name, when,
   amount; then progress and notes; then the actions as a strip along the bottom,
   parted by thin gaps in the page colour. Mark paid or Mark renewed fills the strip's
   free space: solid when the item is due, plain when it is not. Undo, edit and delete
-  are icons, always visible. The cancel link also has a word, except below 345px.
+  are icons, always visible. The cancel link also has a word, except when the box is
+  under 340px wide.
 - **Payment progress** (`PaymentProgress`): one pip per payment, up to 12. Above that
   one solid bar. The row states the count in words.
 - **Buttons** (`.button`): filled with `--surface-2`, 12px radius, 44px high.
@@ -173,26 +214,29 @@ side). A sheet covers the page over a plain backdrop; the undo notice is solid i
   stay in view while a long form scrolls.
 - **App mark** (`public/favicon.svg`): three item boxes on ink, one ticked.
 
-One column up to 560px. From 900px wide the navigation becomes a side menu, the lists
-take two columns, and Home puts the totals beside what is due.
-
-In Windows high contrast mode, boxes, buttons and sheets get a drawn edge.
-
-## 6. Motion
+## Motion
 
 State feedback only: 150ms on hover and focus, 200ms when a pip fills. Nothing moves
 on load. `prefers-reduced-motion` turns all of it off.
 
-## 7. Wording
+## Wording
 
 Say the fact, then stop. "Nothing due in the next 7 days." Buttons name the action
 ("Add a plan", "Send a test email"). No emoji, no exclamation marks, no praise, no
 em dashes.
 
-## 8. Don'ts
+## Do's and Don'ts
 
-- Don't use an item colour outside its item, or red for anything but late, failed or
-  destructive.
-- Don't add an accent colour to the shell, a gradient or a shadow.
-- Don't nest boxes, or put totals in tiles.
-- Don't rely on an icon alone outside an item's own tools and the close cross.
+### Do:
+
+- **Do** give every new kind of item the same box, tile and strip.
+- **Do** keep icons beside the words on buttons.
+- **Do** put a word next to every colour that means something.
+
+### Don't:
+
+- **Don't** use an item colour outside its item, or red for anything but late, failed
+  or destructive.
+- **Don't** add an accent colour to the shell, a gradient or a shadow.
+- **Don't** nest boxes, or put totals in tiles.
+- **Don't** rely on an icon alone outside an item's own tools and the close cross.

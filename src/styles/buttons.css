@@ -1,4 +1,4 @@
-/* Global design-system primitive: buttons. Documented in DESIGN.md §5. */
+/* Global design-system primitive: buttons. Documented in DESIGN.md. */
 .button {
   display: inline-flex;
   align-items: center;
@@ -115,4 +115,8 @@
   .button {
     border: 1px solid;
   }
+}
+
+.button:not(:disabled):active {
+  filter: brightness(0.92);
 }

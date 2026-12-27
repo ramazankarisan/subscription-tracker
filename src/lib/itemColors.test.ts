@@ -33,7 +33,20 @@ describe('assignItemColors', () => {
     }
   });
 
-  it('keeps existing colours when an item is added', () => {
+  it('does not depend on the order the items arrive in', () => {
+    // These two pick the same colour, so one of them has to give way.
+    const names = ['Gym membership', 'Amazon Prime', 'Netflix'];
+    const alone = (name: string) => assignItemColors(items([name])).get(name);
+    expect(alone('Gym membership')).toBe(alone('Amazon Prime'));
+
+    const colors = assignItemColors(items(names));
+    const shuffled = assignItemColors(items([...names].reverse()));
+    for (const name of names) {
+      expect(shuffled.get(name)).toBe(colors.get(name));
+    }
+  });
+
+  it('keeps existing colours when an item with a free colour is added', () => {
     const before = assignItemColors(items(['Netflix', 'Gym']));
     const after = assignItemColors(items(['Netflix', 'Gym', 'Spotify']));
     expect(after.get('Netflix')).toBe(before.get('Netflix'));

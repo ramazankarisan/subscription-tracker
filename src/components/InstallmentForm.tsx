@@ -5,6 +5,7 @@
 import { useState, type FormEvent } from 'react';
 
 import { todayIso } from '../lib/dates';
+import { amountInput } from '../lib/money';
 import { formatCurrency } from '../lib/format';
 import type { Installment } from '../types';
 
@@ -21,7 +22,7 @@ export function InstallmentForm({
 }: InstallmentFormProps) {
   const [name, setName] = useState(initial?.name ?? '');
   const [amountPerPayment, setAmountPerPayment] = useState(
-    initial ? initial.amountPerPayment.toFixed(2) : '',
+    initial ? amountInput(initial.amountPerPayment) : '',
   );
   const [totalPayments, setTotalPayments] = useState(
     initial ? String(initial.totalPayments) : '12',

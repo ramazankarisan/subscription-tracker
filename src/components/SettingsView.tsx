@@ -278,8 +278,7 @@ export function SettingsView() {
           <h2>Email reminders</h2>
           <p className="hint">
             SubTrack emails you before anything is due, even when the app is
-            closed. Reminders go to your account email unless you change it
-            here.
+            closed.
           </p>
 
           <div className={styles.stack}>
@@ -366,8 +365,8 @@ export function SettingsView() {
         <div className={styles.group}>
           <h2>Due soon</h2>
           <p className="hint">
-            Home shows what is due within this many days, and your lists
-            highlight it. This doesn't change your emails.
+            Decides what Home shows and what your lists highlight. Your emails
+            don't change.
           </p>
           <label className={`field ${styles.short}`}>
             <span>Show anything due within (days)</span>
@@ -498,8 +497,8 @@ export function SettingsView() {
 
       {pendingImport && (
         <ConfirmDialog
-          title="Restore backup"
-          message="Replace all current data with this backup? This can't be undone."
+          title="Replace all data with this backup?"
+          message="This can't be undone."
           confirmLabel="Replace"
           danger
           onConfirm={confirmImport}

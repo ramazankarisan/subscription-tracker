@@ -7,7 +7,14 @@ import { useAppData } from '../state/useAppData';
 export function useItemColors(): Map<string, number> {
   const { subscriptions, installments } = useAppData();
   return useMemo(
-    () => assignItemColors([...subscriptions, ...installments]),
+    () =>
+      assignItemColors([
+        ...subscriptions,
+        // A paid-off plan is grey, so it leaves its colour to the others.
+        ...installments.filter(
+          (plan) => plan.paidPayments < plan.totalPayments,
+        ),
+      ]),
     [subscriptions, installments],
   );
 }

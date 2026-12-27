@@ -1,6 +1,6 @@
 .groups {
   display: grid;
-  gap: 10px;
+  gap: var(--space-md);
   max-width: 680px;
   padding: 0 var(--space-md);
 }
@@ -16,7 +16,7 @@
 }
 
 .group h2 {
-  font-size: 1.1875rem;
+  font-size: 1.0625rem;
 }
 
 .group :global(.field) {

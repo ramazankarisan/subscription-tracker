@@ -1,4 +1,4 @@
-/* Global design-system primitive: chips (toggles). Documented in DESIGN.md §5. */
+/* Global design-system primitive: chips (toggles). Documented in DESIGN.md. */
 .chip {
   min-height: 44px;
   padding: 8px 13px;

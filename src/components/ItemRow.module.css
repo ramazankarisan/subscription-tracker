@@ -8,6 +8,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  container-type: inline-size;
   background: color-mix(in srgb, var(--item) var(--item-tint), var(--bg));
   border-radius: var(--radius-box);
 }
@@ -157,6 +158,11 @@
   background: color-mix(in srgb, var(--item) 18%, transparent);
 }
 
+/* Pressed; the note of a paid-off plan is not a button. */
+.actions > :not(:global(.row-note)):active {
+  filter: brightness(0.92);
+}
+
 /* The strip clips its box, so the ring goes inside. */
 .actions > :focus-visible {
   outline-offset: -4px;
@@ -188,8 +194,8 @@
   cursor: default;
 }
 
-/* Keeps four actions on one line on the narrowest phones. */
-@media (max-width: 345px) {
+/* Keeps four actions on one line when the box itself is narrow. */
+@container (max-width: 340px) {
   .actions > :not(:global(.row-mark), :global(.row-note)) {
     flex-basis: 44px;
     padding: 4px;

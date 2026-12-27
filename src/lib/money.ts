@@ -37,3 +37,9 @@ export function leftToPay(installments: Installment[]): number {
     0,
   );
 }
+
+/** An amount as an edit field shows it: "34.90", but never rounded. */
+export function amountInput(amount: number): string {
+  const cents = amount.toFixed(2);
+  return Number(cents) === amount ? cents : String(amount);
+}

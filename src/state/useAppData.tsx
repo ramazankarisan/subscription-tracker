@@ -530,12 +530,10 @@ export function AppDataProvider({
     const { error } = await supabase.functions.invoke('send-reminders', {
       body: { test: true },
     });
-    if (!error) {
-      return null;
-    }
-    return error instanceof Error
-      ? error.message
-      : 'Failed to send test email.';
+    // The library's own messages name the function and status code.
+    return error
+      ? "Couldn't send the test email. Try again in a minute."
+      : null;
   }, []);
 
   // Drop this user's offline cache too, so a shared device keeps no data.

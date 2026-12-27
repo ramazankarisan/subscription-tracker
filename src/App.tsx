@@ -34,6 +34,8 @@ function AppShell() {
         </div>
       )}
 
+      <TabBar active={tab} onChange={setTab} />
+
       <main className={styles.main}>
         {tab === 'dashboard' && <Dashboard onNavigate={setTab} />}
         {tab === 'subscriptions' && (
@@ -44,8 +46,6 @@ function AppShell() {
         )}
         {tab === 'settings' && <SettingsView />}
       </main>
-
-      <TabBar active={tab} onChange={setTab} />
     </div>
   );
 }

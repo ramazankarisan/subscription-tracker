@@ -21,3 +21,13 @@
     U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
     U+2215, U+FEFF, U+FFFD;
 }
+
+/* Arial at Onest's width and height, so text does not jump when Onest loads. */
+@font-face {
+  font-family: 'Onest Fallback';
+  src: local('Arial');
+  size-adjust: 105.7%;
+  ascent-override: 91.8%;
+  descent-override: 28.9%;
+  line-gap-override: 0%;
+}

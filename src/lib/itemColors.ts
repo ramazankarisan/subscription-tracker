@@ -15,8 +15,10 @@ function hash(name: string): number {
 
 /** Item id → colour number (0 to 6). Colours repeat only once all are used. */
 export function assignItemColors(
-  items: ReadonlyArray<{ id: string; name: string }>,
+  unsorted: ReadonlyArray<{ id: string; name: string }>,
 ): Map<string, number> {
+  // By id, since the server returns rows in any order and may move an edited one.
+  const items = [...unsorted].sort((a, b) => (a.id < b.id ? -1 : 1));
   const colors = new Map<string, number>();
   const uses = Array.from({ length: ITEM_COLORS }, () => 0);
   const give = (id: string, color: number) => {

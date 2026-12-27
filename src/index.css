@@ -39,7 +39,7 @@
   --radius-box: 14px;
   --radius-sheet: 20px;
 
-  /* Spacing scale (DESIGN.md §spacing). Use these instead of magic px. */
+  /* Spacing scale (DESIGN.md). Use these instead of magic px. */
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 12px;
@@ -51,7 +51,9 @@
   --z-nav: 20;
   --z-modal: 100;
 
-  --sans: 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --sans:
+    'Onest', 'Onest Fallback', system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
 
   color-scheme: light dark;
   accent-color: var(--text);

@@ -1,5 +1,10 @@
 import type { Installment, Subscription } from '../types';
-import { leftToPay, monthlyEquivalent, monthlyTotal } from './money';
+import {
+  amountInput,
+  leftToPay,
+  monthlyEquivalent,
+  monthlyTotal,
+} from './money';
 
 function makeSubscription(
   overrides: Partial<Subscription> & Pick<Subscription, 'cycle' | 'cost'>,
@@ -86,5 +91,13 @@ describe('totals', () => {
       notes: '',
     });
     expect(leftToPay([plan(8), plan(10)])).toBe(100);
+  });
+});
+
+describe('amountInput', () => {
+  it('shows cents and keeps an amount that has more decimals', () => {
+    expect(amountInput(34.9)).toBe('34.90');
+    expect(amountInput(75)).toBe('75.00');
+    expect(amountInput(1.005)).toBe('1.005');
   });
 });

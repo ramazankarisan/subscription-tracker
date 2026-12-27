@@ -1,4 +1,4 @@
-/* Global design-system primitive: forms, fields, inputs. Documented in DESIGN.md §5. */
+/* Global design-system primitive: forms, fields, inputs. Documented in DESIGN.md. */
 .form {
   display: flex;
   flex-direction: column;
@@ -75,6 +75,6 @@
   /* Save stays in reach when the form is taller than the screen. */
   position: sticky;
   bottom: 0;
-  padding-block: 10px;
+  padding-block: 10px calc(10px + env(safe-area-inset-bottom));
   background: var(--bg);
 }
