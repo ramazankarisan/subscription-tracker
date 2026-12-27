@@ -10,13 +10,13 @@
 }
 
 .screen h1 {
-  font-size: 40px;
+  font-size: 2.5rem;
   letter-spacing: -0.03em;
 }
 
 .lead {
   margin: -8px 0 12px;
-  font-size: 17px;
+  font-size: 1.0625rem;
 }
 
 .screen :global(.text-button) {

@@ -1,5 +1,5 @@
-import type { Subscription } from '../types';
-import { monthlyEquivalent } from './money';
+import type { Installment, Subscription } from '../types';
+import { leftToPay, monthlyEquivalent, monthlyTotal } from './money';
 
 function makeSubscription(
   overrides: Partial<Subscription> & Pick<Subscription, 'cycle' | 'cost'>,
@@ -60,5 +60,31 @@ describe('monthlyEquivalent', () => {
         }),
       ),
     ).toBe(0);
+  });
+});
+
+describe('totals', () => {
+  it('adds subscriptions up per month', () => {
+    expect(
+      monthlyTotal([
+        makeSubscription({ cycle: 'monthly', cost: 10 }),
+        makeSubscription({ cycle: 'yearly', cost: 120 }),
+      ]),
+    ).toBe(20);
+  });
+
+  it('adds up what is open and ignores finished plans', () => {
+    const plan = (paidPayments: number): Installment => ({
+      id: 'p',
+      name: 'p',
+      currency: 'EUR',
+      amountPerPayment: 50,
+      totalPayments: 10,
+      paidPayments,
+      firstPaymentDate: '2026-01-01',
+      intervalMonths: 1,
+      notes: '',
+    });
+    expect(leftToPay([plan(8), plan(10)])).toBe(100);
   });
 });

@@ -8,7 +8,7 @@
 }
 
 .group h2 {
-  font-size: 19px;
+  font-size: 1.1875rem;
 }
 
 .group :global(.field) {
@@ -53,5 +53,5 @@
 
 .passkeyMeta small {
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 0.8125rem;
 }

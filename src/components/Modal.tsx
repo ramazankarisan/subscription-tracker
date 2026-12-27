@@ -110,7 +110,7 @@ export function Modal({
           <h2 id={headingId}>{title}</h2>
           <button
             type="button"
-            className="icon-button icon-button-plain"
+            className="icon-button"
             onClick={onClose}
             aria-label="Close"
           >

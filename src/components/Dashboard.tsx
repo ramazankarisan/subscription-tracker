@@ -8,12 +8,13 @@ import { useState } from 'react';
 
 import { formatDayAhead } from '../lib/dates';
 import { formatCurrency } from '../lib/format';
-import { monthlyEquivalent } from '../lib/money';
+import { leftToPay, monthlyTotal } from '../lib/money';
 import { getDueItems, type DueItem } from '../lib/reminders';
 import { useAppData } from '../state/useAppData';
 import type { TabId } from './TabBar';
 import { CardIcon, CheckIcon, InstallmentsIcon, MailIcon } from './icons';
 import { ItemRow } from './ItemRow';
+import { useItemColors } from './useItemColors';
 import { useMarkDone } from './useMarkDone';
 import styles from './Dashboard.module.css';
 
@@ -43,6 +44,7 @@ export function Dashboard({
   } = useAppData();
   const leadDays = settings.reminderLeadDays;
 
+  const colors = useItemColors();
   const { renew, pay, toast } = useMarkDone();
   const [sendState, setSendState] = useState<SendState>('idle');
   const [sendError, setSendError] = useState('');
@@ -55,19 +57,15 @@ export function Dashboard({
   const primaryCurrency =
     subscriptions[0]?.currency ?? installments[0]?.currency ?? 'EUR';
 
-  const monthlySpend = subscriptions.reduce(
-    (sum, subscription) => sum + monthlyEquivalent(subscription),
-    0,
-  );
-
   const activeInstallments = installments.filter(
     (installment) => installment.paidPayments < installment.totalPayments,
   );
-  const remainingDebt = activeInstallments.reduce(
-    (sum, installment) =>
+  const dueTotal = dueItems.reduce(
+    (sum, item) =>
       sum +
-      (installment.totalPayments - installment.paidPayments) *
-        installment.amountPerPayment,
+      (item.kind === 'subscription'
+        ? item.subscription.cost
+        : item.installment.amountPerPayment),
     0,
   );
 
@@ -119,9 +117,22 @@ export function Dashboard({
   return (
     <section>
       <div className="view-header">
-        <h1>
-          {leadDays === 0 ? 'Due today' : `Due by ${formatDayAhead(leadDays)}`}
-        </h1>
+        <div>
+          <h1>
+            {leadDays === 0
+              ? 'Due today'
+              : `Due by ${formatDayAhead(leadDays)}`}
+          </h1>
+          {dueItems.length > 0 && (
+            <p>
+              {dueItems.length === 1
+                ? '1 payment, '
+                : `${dueItems.length} payments, `}
+              {formatCurrency(dueTotal, primaryCurrency)}
+              {dueItems.length > 1 && ' together'}
+            </p>
+          )}
+        </div>
       </div>
 
       {dueItems.length === 0 ? (
@@ -133,6 +144,7 @@ export function Dashboard({
               key={`${item.kind}-${item.id}`}
               item={item}
               leadDays={leadDays}
+              color={colors.get(item.id)}
               onDone={() =>
                 item.kind === 'subscription'
                   ? renew(item.subscription)
@@ -150,7 +162,9 @@ export function Dashboard({
               {subscriptions.length} subscription
               {subscriptions.length === 1 ? '' : 's'}, per month
             </dt>
-            <dd>{formatCurrency(monthlySpend, primaryCurrency)}</dd>
+            <dd>
+              {formatCurrency(monthlyTotal(subscriptions), primaryCurrency)}
+            </dd>
           </div>
         )}
         {installments.length > 0 && (
@@ -159,7 +173,7 @@ export function Dashboard({
               {activeInstallments.length} plan
               {activeInstallments.length === 1 ? '' : 's'}, left to pay
             </dt>
-            <dd>{formatCurrency(remainingDebt, primaryCurrency)}</dd>
+            <dd>{formatCurrency(leftToPay(installments), primaryCurrency)}</dd>
           </div>
         )}
       </dl>
@@ -207,10 +221,12 @@ export function Dashboard({
 function DueRow({
   item,
   leadDays,
+  color,
   onDone,
 }: {
   item: DueItem;
   leadDays: number;
+  color: number | undefined;
   onDone: () => void;
 }) {
   const isSubscription = item.kind === 'subscription';
@@ -221,6 +237,7 @@ function DueRow({
     <ItemRow
       dueDate={item.dueDate}
       leadDays={leadDays}
+      color={color}
       name={name}
       amount={
         isSubscription
@@ -233,17 +250,18 @@ function DueRow({
       amountNote={
         isSubscription
           ? undefined
-          : `payment ${item.paymentNumber} of ${item.installment.totalPayments}`
+          : `${item.paymentNumber} of ${item.installment.totalPayments}`
       }
-    >
-      <button
-        type="button"
-        className={`button button-soft ${styles.action}`}
-        onClick={onDone}
-        aria-label={`${action}: ${name}`}
-      >
-        <CheckIcon size={16} /> {action}
-      </button>
-    </ItemRow>
+      actions={
+        <button
+          type="button"
+          className="row-mark"
+          onClick={onDone}
+          aria-label={`${action}: ${name}`}
+        >
+          <CheckIcon size={17} /> {action}
+        </button>
+      }
+    />
   );
 }

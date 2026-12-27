@@ -6,6 +6,7 @@ import { useState } from 'react';
 
 import { nextInstallmentDate } from '../lib/dates';
 import { formatCurrency } from '../lib/format';
+import { leftToPay } from '../lib/money';
 import { useAppData } from '../state/useAppData';
 import type { Installment } from '../types';
 import { ConfirmDialog } from './ConfirmDialog';
@@ -14,6 +15,7 @@ import { CheckIcon, EditIcon, PlusIcon, TrashIcon, UndoIcon } from './icons';
 import { ItemRow } from './ItemRow';
 import { Modal } from './Modal';
 import { PaymentProgress } from './PaymentProgress';
+import { useItemColors } from './useItemColors';
 import { useMarkDone } from './useMarkDone';
 
 // Soonest payment first; fully paid plans last.
@@ -37,6 +39,7 @@ export function InstallmentsView({ leadDays }: { leadDays: number }) {
     markInstallmentUnpaid,
   } = useAppData();
   const { pay, dismiss, toast } = useMarkDone();
+  const colors = useItemColors();
 
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editing, setEditing] = useState<Installment | null>(null);
@@ -72,7 +75,18 @@ export function InstallmentsView({ leadDays }: { leadDays: number }) {
   return (
     <section>
       <div className="view-header">
-        <h1>Installments</h1>
+        <div>
+          <h1>Installments</h1>
+          {installments.length > 0 && (
+            <p>
+              {formatCurrency(
+                leftToPay(installments),
+                installments[0].currency,
+              )}{' '}
+              left to pay
+            </p>
+          )}
+        </div>
         <button className="button button-primary" onClick={openAdd}>
           <PlusIcon size={18} /> Add
         </button>
@@ -100,6 +114,7 @@ export function InstallmentsView({ leadDays }: { leadDays: number }) {
                   installment.intervalMonths,
                 )}
                 leadDays={leadDays}
+                color={colors.get(installment.id)}
                 name={installment.name}
                 amount={formatCurrency(
                   installment.amountPerPayment,
@@ -110,17 +125,16 @@ export function InstallmentsView({ leadDays }: { leadDays: number }) {
                   <>
                     {!isComplete && (
                       <button
-                        className="button button-soft"
+                        className="row-mark"
                         onClick={() => pay(installment)}
                         aria-label={`Mark paid: ${installment.name}`}
                         title="Mark the next payment as paid"
                       >
-                        <CheckIcon size={16} /> Mark paid
+                        <CheckIcon size={17} /> Mark paid
                       </button>
                     )}
                     {installment.paidPayments > 0 && (
                       <button
-                        className="icon-button"
                         onClick={() => {
                           dismiss();
                           markInstallmentUnpaid(installment.id);
@@ -132,7 +146,6 @@ export function InstallmentsView({ leadDays }: { leadDays: number }) {
                       </button>
                     )}
                     <button
-                      className="icon-button"
                       onClick={() => openEdit(installment)}
                       title="Edit"
                       aria-label={`Edit ${installment.name}`}
@@ -140,7 +153,6 @@ export function InstallmentsView({ leadDays }: { leadDays: number }) {
                       <EditIcon size={18} />
                     </button>
                     <button
-                      className="icon-button icon-button-danger"
                       onClick={() => {
                         dismiss();
                         setPendingDelete(installment);

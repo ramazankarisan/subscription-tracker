@@ -21,13 +21,11 @@
   justify-content: center;
   gap: 4px;
   min-height: 62px;
-  margin-top: -1px;
   padding: 6px 6px 8px;
   color: var(--text-muted);
   background: none;
   border: none;
-  border-top: 3px solid transparent;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 500;
   cursor: pointer;
   transition: color 0.15s;
@@ -41,9 +39,14 @@
   outline-offset: -4px;
 }
 
+/* Filled in, not only darker, so it reads at a glance. */
+.tabActive svg {
+  fill: color-mix(in srgb, currentColor 22%, transparent);
+  stroke-width: 2.4;
+}
+
 .tabActive,
 .tabActive:hover {
-  color: var(--accent);
-  font-weight: 700;
-  border-top-color: var(--accent);
+  color: var(--text);
+  font-weight: 600;
 }

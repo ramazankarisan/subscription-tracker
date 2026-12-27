@@ -23,7 +23,7 @@
 .demo {
   margin: 0;
   padding: 8px var(--space-xl);
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--text-muted);
   background: var(--surface-2);
 }
@@ -38,7 +38,7 @@
   justify-content: space-between;
   gap: 8px;
   padding: 4px 8px 4px var(--space-xl);
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--on-late);
   background: var(--late);

@@ -1,35 +1,41 @@
 :root {
-  /* Light theme. Ink on white, one accent, and status hues. */
+  /* Light theme. Neutral shell; colour belongs to the items. */
   --bg: #ffffff;
-  --surface-2: #f3f3f1;
-  --text: #17181a;
-  --text-muted: #5d5f65;
-  --line: #e3e3e1;
-  /* Box around each list item. */
-  --edge: #c4c4c1;
+  --surface-2: #eceef2;
+  --text: #14161a;
+  --text-muted: #5a5f69;
+  --line: #dfe2e8;
   /* Input and chip edges: 3:1 against --bg (WCAG 1.4.11). */
-  --field: #85878d;
-  /* Text on an ink fill (the undo notice). */
+  --field: #82878f;
+  /* Text on an ink fill (primary buttons, the undo notice). */
   --on-ink: #ffffff;
 
-  /* The app's own colour: actions, current tab, payments made. */
-  --accent: #0b6b4b;
-  --accent-soft: #e0f1e9;
-  --on-accent: #ffffff;
-  --ok: #0b6b4b;
-  --ok-soft: #e0f1e9;
+  /* One of these per subscription or plan (lib/itemColors.ts). No red: that is
+     for late and destructive. All hold 4.5:1 with --on-item. */
+  --item-0: #2f56d9;
+  --item-1: #0a7f71;
+  --item-2: #b02a78;
+  --item-3: #1c7c36;
+  --item-4: #b05800;
+  --item-5: #0a72b0;
+  --item-6: #7d45b8;
+  --item-done: #666c78;
+  --on-item: #ffffff;
+  /* How much of the item colour goes into its box. */
+  --item-tint: 14%;
+  /* White mixed into an item colour that sits on its own tint. */
+  --item-lift: 0%;
 
-  --due: #ffd84a;
-  --on-due: #17181a;
-  --late: #c9301c;
+  --late: #c4201d;
   --on-late: #ffffff;
   /* --late as text; also errors and destructive actions. */
-  --late-text: #bd2a17;
+  --late-text: #b81c19;
 
-  --backdrop: rgba(23, 24, 26, 0.5);
+  --backdrop: rgba(20, 22, 26, 0.5);
 
-  --radius: 6px;
-  --radius-sheet: 12px;
+  --radius: 12px;
+  --radius-box: 14px;
+  --radius-sheet: 20px;
 
   /* Spacing scale (DESIGN.md §spacing). Use these instead of magic px. */
   --space-xs: 4px;
@@ -43,14 +49,12 @@
   --z-nav: 20;
   --z-modal: 100;
 
-  --sans:
-    'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto,
-    sans-serif;
+  --sans: 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   color-scheme: light dark;
-  accent-color: var(--accent);
+  accent-color: var(--text);
   font-family: var(--sans);
-  font-size: 16px;
+  font-size: 100%;
   line-height: 1.4;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -58,22 +62,18 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #1b1c1e;
-    --surface-2: #28292c;
-    --text: #f3f3f1;
-    --text-muted: #a8aab0;
-    --line: #37393d;
-    --edge: #505359;
-    --field: #7b7e85;
-    --on-ink: #1b1c1e;
-    --accent: #5fcf9f;
-    --accent-soft: #1d3a2e;
-    --on-accent: #10231b;
-    --ok: #5fcf9f;
-    --ok-soft: #1d3a2e;
-    --late: #f0634e;
-    --on-late: #1b1c1e;
-    --late-text: #ff806c;
+    --bg: #111317;
+    --surface-2: #23262c;
+    --text: #f2f4f7;
+    --text-muted: #a2a8b3;
+    --line: #2e323a;
+    --field: #747a86;
+    --on-ink: #14161a;
+    --item-tint: 36%;
+    --item-lift: 45%;
+    --late: #ff8a80;
+    --on-late: #2a0503;
+    --late-text: #ff8a80;
     --backdrop: rgba(0, 0, 0, 0.6);
   }
 }
@@ -95,8 +95,8 @@ body {
 }
 
 ::selection {
-  background: var(--due);
-  color: var(--on-due);
+  background: var(--text);
+  color: var(--on-ink);
 }
 
 h1,

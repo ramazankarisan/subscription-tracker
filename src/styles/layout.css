@@ -5,18 +5,23 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 80px;
-  padding: 16px var(--space-xl);
+  padding: 24px var(--space-xl) 18px;
 }
 
 .view-header h1 {
-  font-size: 28px;
+  font-size: 1.75rem;
+  letter-spacing: -0.03em;
+}
+
+.view-header p {
+  margin: 4px 0 0;
+  color: var(--text-muted);
 }
 
 .row-list {
   list-style: none;
   display: grid;
-  gap: 12px;
+  gap: 10px;
   margin: 0;
   padding: 0 var(--space-md) 16px;
 }
@@ -34,7 +39,7 @@
 .hint {
   margin: 0;
   max-width: 60ch;
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: var(--text-muted);
   /* Notes are user text: a pasted link must wrap, not widen the page. */

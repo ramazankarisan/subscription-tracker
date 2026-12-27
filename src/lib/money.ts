@@ -1,5 +1,5 @@
 /** Money helpers that need the domain model but no React. */
-import type { Subscription } from '../types';
+import type { Installment, Subscription } from '../types';
 
 /** Convert any billing cycle to an approximate monthly cost. */
 export function monthlyEquivalent(subscription: Subscription): number {
@@ -19,4 +19,21 @@ export function monthlyEquivalent(subscription: Subscription): number {
             subscription.customIntervalDays
         : 0;
   }
+}
+
+/** What all subscriptions cost in an average month. */
+export function monthlyTotal(subscriptions: Subscription[]): number {
+  return subscriptions.reduce(
+    (sum, subscription) => sum + monthlyEquivalent(subscription),
+    0,
+  );
+}
+
+/** What is still open on all installment plans together. */
+export function leftToPay(installments: Installment[]): number {
+  return installments.reduce(
+    (sum, { totalPayments, paidPayments, amountPerPayment }) =>
+      sum + Math.max(0, totalPayments - paidPayments) * amountPerPayment,
+    0,
+  );
 }
