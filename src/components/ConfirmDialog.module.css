@@ -1,4 +1,4 @@
 .message {
-  margin: 0;
-  line-height: 1.5;
+  margin: 0 0 20px;
+  overflow-wrap: anywhere;
 }

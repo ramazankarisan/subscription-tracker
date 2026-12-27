@@ -143,11 +143,7 @@ export function SubscriptionForm({
       </label>
 
       <div className="form-actions">
-        <button
-          type="button"
-          className="button button-ghost"
-          onClick={onCancel}
-        >
+        <button type="button" className="button" onClick={onCancel}>
           Cancel
         </button>
         <button type="submit" className="button button-primary">

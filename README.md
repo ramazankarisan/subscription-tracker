@@ -14,9 +14,9 @@ React UI to Postgres row-level security, with a disciplined AI-agent workflow.
   <img src="docs/screenshots/demo.gif" alt="Demo: mark a renewal and a payment from Home (with undo), then add a subscription" width="300">
 </p>
 
-|                                Home                                |                            Subscriptions                            |                             Installments                             |                          Settings                           |
-| :----------------------------------------------------------------: | :-----------------------------------------------------------------: | :------------------------------------------------------------------: | :---------------------------------------------------------: |
-| ![Home: monthly total, what's due soon](docs/screenshots/home.png) | ![Subscriptions: renewal dates](docs/screenshots/subscriptions.png) | ![Installments: payment progress](docs/screenshots/installments.png) | ![Settings: reminder timing](docs/screenshots/settings.png) |
+|                               Home                                |                            Subscriptions                            |                             Installments                             |                          Settings                           |
+| :---------------------------------------------------------------: | :-----------------------------------------------------------------: | :------------------------------------------------------------------: | :---------------------------------------------------------: |
+| ![Home: what is due next, then totals](docs/screenshots/home.png) | ![Subscriptions: renewal dates](docs/screenshots/subscriptions.png) | ![Installments: payment progress](docs/screenshots/installments.png) | ![Settings: reminder timing](docs/screenshots/settings.png) |
 
 Screenshots and GIF come from demo mode's synthetic data.
 

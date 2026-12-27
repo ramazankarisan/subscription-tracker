@@ -7,7 +7,7 @@ import { InstallmentsView } from './components/InstallmentsView';
 import { SettingsView } from './components/SettingsView';
 import { SubscriptionsView } from './components/SubscriptionsView';
 import { TabBar, type TabId } from './components/TabBar';
-import { BellIcon } from './components/icons';
+import { CloseIcon } from './components/icons';
 import { demoUser, isDemo } from './lib/demo';
 import { AppDataProvider, useAppData } from './state/useAppData';
 
@@ -17,30 +17,19 @@ function AppShell() {
 
   return (
     <div className={styles.app}>
-      <header className={styles.header}>
-        <div className="app-brand">
-          <BellIcon size={22} />
-          <span>SubTrack</span>
-          {isDemo && (
-            <span
-              className="pill pill-soon"
-              title="Sample data, resets on reload"
-            >
-              Demo
-            </span>
-          )}
-        </div>
-      </header>
+      {isDemo && (
+        <p className={styles.demo}>Demo with sample data. Resets on reload.</p>
+      )}
 
       {syncError && (
         <div className={styles.syncBanner} role="alert">
-          <span>⚠ {syncError}</span>
+          <span>{syncError}</span>
           <button
-            className={styles.syncDismiss}
+            className="icon-button icon-button-plain"
             onClick={dismissSyncError}
             aria-label="Dismiss"
           >
-            ×
+            <CloseIcon size={20} />
           </button>
         </div>
       )}

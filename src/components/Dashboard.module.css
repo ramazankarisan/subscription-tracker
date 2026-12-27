@@ -1,133 +1,51 @@
-.summary {
-  display: grid;
-  /* Two tiles split the row; a single tile (only subs or only plans) fills it. */
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
-}
-
-.summaryStat {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.statValue {
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.statLabel {
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-/* First-run panel: shown when there's no data yet, in place of the summary
-   + due list, so a new user has an obvious next step instead of a false
-   "all caught up". */
-.firstRun {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 24px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  align-items: flex-start;
-}
-
-.firstRun h2 {
-  font-size: 18px;
-}
-
-.firstRun p {
-  margin: 0;
+.action {
+  margin-top: 10px;
   font-size: 14px;
-  line-height: 1.5;
-  color: var(--text-muted);
 }
 
-.firstRunActions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 4px;
-}
-
-.sectionHeading {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--text);
-  margin-top: 4px;
-}
-
-/* Muted, not accent — the glance screen reserves violet for the active tab. */
-.sectionHeading svg {
-  color: var(--text-muted);
-}
-
-.sectionHeading h2 {
-  font-size: 16px;
-}
-
-.dueList {
-  list-style: none;
+.totals {
   margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  padding: 16px var(--space-xl);
+  display: grid;
+  gap: 8px;
+  border-block: 1px solid var(--line);
 }
 
-.dueRow {
+.totals div {
   display: flex;
-  /* Top-aligned: the row is taller now that it carries an action. */
-  align-items: flex-start;
+  align-items: baseline;
+  justify-content: space-between;
   gap: 12px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px 14px;
 }
 
-.dueIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--surface-2);
+.totals dt {
   color: var(--text-muted);
-  flex-shrink: 0;
-}
-
-.dueText {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  flex: 1;
-}
-
-.dueName {
-  font-weight: 600;
   font-size: 15px;
 }
 
-.dueSub {
-  font-size: 13px;
-  color: var(--text-muted);
+.totals dd {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
 }
 
-/* The one action that clears the item, right where it's seen. */
-.dueAction {
-  align-self: flex-start;
+.reminders {
+  padding: 16px var(--space-xl);
+}
+
+.reminders :global(.status) {
   margin-top: 8px;
+}
+
+.testEmail {
+  margin-top: 10px;
+}
+
+.firstRun {
+  padding: 0 var(--space-xl);
+}
+
+.firstRun p {
+  margin: 0 0 20px;
+  max-width: 44ch;
 }

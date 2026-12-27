@@ -1,22 +1,37 @@
 .group {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px var(--space-xl) 24px;
+  border-top: 1px solid var(--line);
 }
 
 .group h2 {
-  font-size: 16px;
+  font-size: 19px;
+}
+
+.group :global(.field) {
+  width: 100%;
+}
+
+.group .short {
+  width: 100%;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.short input {
+  max-width: 96px;
 }
 
 .passkeyList {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+  width: 100%;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -27,19 +42,16 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
+  padding-block: 6px;
 }
 
 .passkeyMeta {
   display: flex;
   flex-direction: column;
-  gap: 2px;
   min-width: 0;
 }
 
 .passkeyMeta small {
   color: var(--text-muted);
-  font-size: 12px;
+  font-size: 13px;
 }

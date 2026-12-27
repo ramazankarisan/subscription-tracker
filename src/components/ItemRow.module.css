@@ -1,0 +1,137 @@
+.row {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 13px;
+  border: 1.5px solid var(--edge);
+  border-radius: var(--radius);
+}
+
+.date {
+  align-self: start;
+  padding: 6px 0 7px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+}
+
+.date b {
+  display: block;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.due .date {
+  color: var(--on-due);
+  background: var(--due);
+}
+
+.late .date {
+  color: var(--on-late);
+  background: var(--late);
+}
+
+/* A finished plan has no date left to show. */
+.done {
+  display: grid;
+  align-self: start;
+  justify-items: center;
+  gap: 3px;
+  padding: 12px 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ok);
+  background: var(--ok-soft);
+  border-radius: var(--radius);
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+}
+
+/* The one main action stays left, the tools go right. */
+.actions > :global(.button) {
+  margin-right: auto;
+}
+
+.actions > :global(.icon-button):first-child {
+  margin-left: auto;
+}
+
+/* Keeps four actions on one line on the narrowest phones. */
+@media (max-width: 345px) {
+  .actions {
+    gap: 4px;
+  }
+
+  .actions > :global(.button) {
+    gap: 5px;
+    padding-inline: 8px;
+  }
+
+  .actions > :global(.icon-button) {
+    width: 38px;
+  }
+}
+
+.line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.name {
+  /* Let a long name wrap instead of pushing the amount off-screen. */
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: wrap;
+}
+
+.amount {
+  font-size: 17px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.meta {
+  flex-wrap: wrap;
+  column-gap: 12px;
+  row-gap: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.meta span {
+  white-space: nowrap;
+}
+
+/* A finished plan's amount is history, not something to pay. */
+.finished .amount {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.when {
+  display: inline-block;
+}
+
+.when::first-letter {
+  text-transform: uppercase;
+}
+
+.late .when {
+  font-weight: 600;
+  color: var(--late-text);
+}

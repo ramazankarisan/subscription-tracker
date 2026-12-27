@@ -23,12 +23,12 @@ export default defineConfig({
         preset: 'minimal-2023',
       },
       manifest: {
-        name: 'SubTrack — Subscriptions & Installments',
+        name: 'SubTrack: subscriptions and installments',
         short_name: 'SubTrack',
         description:
           'Track subscription renewals and installment plans, and get reminded before anything is due.',
-        theme_color: '#7c3aed',
-        background_color: '#131118',
+        theme_color: '#ffffff',
+        background_color: '#ffffff',
         display: 'standalone',
         orientation: 'portrait',
         // Must match the GitHub Pages subpath so the installed PWA and its
@@ -37,6 +37,8 @@ export default defineConfig({
         scope: '/subscription-tracker/',
       },
       workbox: {
+        // Default globs plus the self-hosted font, so type survives offline.
+        globPatterns: ['**/*.{js,css,html,woff2}'],
         // The demo lives under this scope; don't answer its pages with the app shell.
         navigateFallbackDenylist: [/^\/subscription-tracker\/demo\//],
       },

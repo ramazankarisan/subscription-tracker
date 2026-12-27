@@ -108,7 +108,7 @@ export function useMarkDone() {
           <button
             ref={undoRef}
             type="button"
-            className="button button-small"
+            className="text-button"
             onClick={undo}
           >
             Undo

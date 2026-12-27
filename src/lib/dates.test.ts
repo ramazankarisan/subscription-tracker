@@ -3,6 +3,8 @@ import {
   daysUntil,
   isValidIso,
   nextInstallmentDate,
+  calendarParts,
+  formatDayAhead,
   relativeDayLabel,
   rollForwardToFuture,
   todayIso,
@@ -63,13 +65,34 @@ describe('nextInstallmentDate', () => {
   });
 });
 
+describe('calendarParts', () => {
+  it('splits a date into the pieces of a calendar block', () => {
+    expect(calendarParts('2026-07-05')).toEqual({
+      weekday: 'Sun',
+      day: '5',
+      month: 'Jul',
+    });
+  });
+
+  it('stays readable for an unparseable date', () => {
+    expect(calendarParts('')).toEqual({ weekday: '', day: '–', month: '' });
+  });
+});
+
+describe('formatDayAhead', () => {
+  it('names the day that is n days from today', () => {
+    expect(formatDayAhead(7)).toMatch(/8/);
+    expect(formatDayAhead(7)).toMatch(/July/);
+  });
+});
+
 describe('relativeDayLabel', () => {
   it('renders friendly relative phrases', () => {
     expect(relativeDayLabel('2026-07-01')).toBe('Today');
     expect(relativeDayLabel('2026-07-02')).toBe('Tomorrow');
     expect(relativeDayLabel('2026-06-30')).toBe('Yesterday');
     expect(relativeDayLabel('2026-07-06')).toBe('in 5 days');
-    expect(relativeDayLabel('2026-06-28')).toBe('3 days ago');
+    expect(relativeDayLabel('2026-06-28')).toBe('3 days late');
   });
 });
 

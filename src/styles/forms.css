@@ -2,47 +2,51 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 6px;
+  min-width: 0;
 }
 
-.field > span {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-muted);
+.field > span,
+.field-label {
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .field input,
 .field select,
 .field textarea {
   width: 100%;
-  min-height: 44px;
+  min-height: 46px;
   padding: 10px 12px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
   color: var(--text);
-  outline: none;
-  transition:
-    border-color 0.15s,
-    box-shadow 0.15s;
+  background: var(--bg);
+  border: 1.5px solid var(--field);
+  border-radius: var(--radius);
+  transition: border-color 0.15s;
 }
 
+/* Focus thickens the field's own edge to a full ink ring. */
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
+  border-color: var(--text);
+  outline: 1px solid var(--text);
+  outline-offset: 0;
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--late-text);
 }
 
 .field input::placeholder,
 .field textarea::placeholder {
-  /* Muted, but held to the 4.5:1 floor — not the faint browser default. */
+  /* Muted, but held to the 4.5:1 floor, not the faint browser default. */
   color: var(--text-muted);
   opacity: 1;
 }
@@ -62,18 +66,6 @@
 
 .field-narrow {
   max-width: 40%;
-}
-
-.field-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.form-hint {
-  margin: -4px 0 0;
-  font-size: 13px;
-  color: var(--text-muted);
 }
 
 .form-actions {

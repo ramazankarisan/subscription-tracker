@@ -2,9 +2,9 @@
 .region {
   position: fixed;
   left: 50%;
-  bottom: calc(76px + env(safe-area-inset-bottom));
+  bottom: calc(74px + env(safe-area-inset-bottom));
   transform: translateX(-50%);
-  width: min(528px, calc(100% - 32px));
+  width: min(536px, calc(100% - 24px));
   z-index: var(--z-nav);
   pointer-events: none;
 }
@@ -17,17 +17,24 @@
 .toast {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 12px 10px 14px;
-  font-size: 14px;
-  color: var(--text);
-  background: var(--surface-2);
-  border: 1px solid var(--border);
+  gap: 16px;
+  padding: 4px 18px 4px 16px;
+  font-size: 15px;
+  color: var(--on-ink);
+  background: var(--text);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
   pointer-events: auto;
 }
 
 .toast span {
+  min-width: 0;
+  overflow-wrap: anywhere;
   flex: 1;
+}
+
+.toast button {
+  color: inherit;
+  font-weight: 600;
+  text-decoration-color: currentColor;
+  outline-color: currentColor;
 }

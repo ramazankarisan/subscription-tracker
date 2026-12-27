@@ -115,7 +115,34 @@ export function formatDate(iso: string): string {
   });
 }
 
-/** A short relative phrase: "Today", "Tomorrow", "in 5 days", "3 days ago". */
+/** The pieces of a calendar block, e.g. { "Sat", "4", "Jul" }, in the user's locale. */
+export function calendarParts(iso: string): {
+  weekday: string;
+  day: string;
+  month: string;
+} {
+  if (!isValidIso(iso)) {
+    return { weekday: '', day: '–', month: '' };
+  }
+  const date = parseISO(iso);
+  const part = (options: Intl.DateTimeFormatOptions) =>
+    date.toLocaleDateString(undefined, options);
+  return {
+    weekday: part({ weekday: 'short' }),
+    day: String(date.getDate()),
+    month: part({ month: 'short' }),
+  };
+}
+
+/** The day `days` from today, e.g. "2 January", in the user's locale. */
+export function formatDayAhead(days: number): string {
+  return addDays(new Date(), days).toLocaleDateString(undefined, {
+    day: 'numeric',
+    month: 'long',
+  });
+}
+
+/** A short relative phrase: "Today", "Tomorrow", "in 5 days", "3 days late". */
 export function relativeDayLabel(iso: string): string {
   const days = daysUntil(iso);
   if (days === 0) {
@@ -130,5 +157,5 @@ export function relativeDayLabel(iso: string): string {
   if (days > 1) {
     return `in ${days} days`;
   }
-  return `${Math.abs(days)} days ago`;
+  return `${Math.abs(days)} days late`;
 }

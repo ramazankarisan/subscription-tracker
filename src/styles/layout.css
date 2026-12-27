@@ -1,49 +1,51 @@
-/* Global layout primitives: view scaffold + empty state. Shared by all four views. */
-.view {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
+/* Global layout primitives: view scaffold, rows, empty state. Views run edge to
+   edge, so each block carries the page gutter itself. */
 .view-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  min-height: 80px;
+  padding: 16px var(--space-xl);
 }
 
 .view-header h1 {
-  font-size: 26px;
+  font-size: 28px;
 }
 
-/* Brand wordmark, shared by the app header and the signed-out auth screens. */
-.app-brand {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-weight: 700;
-  font-size: 18px;
-  letter-spacing: -0.02em;
-  color: var(--text);
-}
-
-.app-brand svg {
-  color: var(--accent);
+.row-list {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0 var(--space-md) 16px;
 }
 
 .empty-state {
+  margin: 0 var(--space-xl) 16px;
+  padding: 28px 20px;
   text-align: center;
   color: var(--text-muted);
-  background: var(--surface);
-  border: 1px dashed var(--border);
+  border: 1.5px dashed var(--field);
   border-radius: var(--radius);
-  padding: 28px 18px;
-  margin: 0;
 }
 
-/* Muted info-paragraph, shared by Dashboard and Settings. */
-.settings-hint {
+/* Muted info paragraph, shared by Dashboard, Settings and sign-in. */
+.hint {
   margin: 0;
-  font-size: 13px;
-  color: var(--text-muted);
+  max-width: 60ch;
+  font-size: 14px;
   line-height: 1.5;
+  color: var(--text-muted);
+  /* Notes are user text: a pasted link must wrap, not widen the page. */
+  overflow-wrap: anywhere;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
