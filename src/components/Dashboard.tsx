@@ -278,7 +278,7 @@ function DueRow({
       amountNote={
         isSubscription
           ? undefined
-          : `${item.paymentNumber} of ${item.installment.totalPayments}`
+          : `payment ${item.paymentNumber} of ${item.installment.totalPayments}`
       }
       actions={
         <button

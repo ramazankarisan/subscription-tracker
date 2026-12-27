@@ -27,7 +27,7 @@ export function SubscriptionForm({
   onCancel,
 }: SubscriptionFormProps) {
   const [name, setName] = useState(initial?.name ?? '');
-  const [cost, setCost] = useState(initial ? String(initial.cost) : '');
+  const [cost, setCost] = useState(initial ? initial.cost.toFixed(2) : '');
   const [cycle, setCycle] = useState<BillingCycle>(initial?.cycle ?? 'monthly');
   const [customIntervalDays, setCustomIntervalDays] = useState(
     initial?.customIntervalDays ? String(initial.customIntervalDays) : '30',

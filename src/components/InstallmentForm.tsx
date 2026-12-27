@@ -21,7 +21,7 @@ export function InstallmentForm({
 }: InstallmentFormProps) {
   const [name, setName] = useState(initial?.name ?? '');
   const [amountPerPayment, setAmountPerPayment] = useState(
-    initial ? String(initial.amountPerPayment) : '',
+    initial ? initial.amountPerPayment.toFixed(2) : '',
   );
   const [totalPayments, setTotalPayments] = useState(
     initial ? String(initial.totalPayments) : '12',

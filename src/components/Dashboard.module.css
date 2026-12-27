@@ -68,6 +68,6 @@
   }
 
   .totals {
-    padding-inline: var(--space-lg);
+    padding-inline: var(--space-md);
   }
 }

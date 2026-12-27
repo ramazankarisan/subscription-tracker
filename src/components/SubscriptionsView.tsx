@@ -134,8 +134,9 @@ export function SubscriptionsView({ leadDays }: { leadDays: number }) {
                       rel="noreferrer"
                       aria-label={`Open cancel link for ${subscription.name}`}
                       title="Open cancel link"
+                      className="row-link"
                     >
-                      <ExternalLinkIcon size={18} />
+                      <ExternalLinkIcon size={17} /> <span>Cancel</span>
                     </a>
                   )}
                   <button
@@ -185,8 +186,8 @@ export function SubscriptionsView({ leadDays }: { leadDays: number }) {
 
       {pendingDelete && (
         <ConfirmDialog
-          title="Delete subscription"
-          message={`Delete “${pendingDelete.name}”? This can't be undone.`}
+          title={`Delete ${pendingDelete.name}?`}
+          message="This can't be undone."
           confirmLabel="Delete"
           danger
           onConfirm={confirmDelete}

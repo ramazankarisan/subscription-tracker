@@ -47,3 +47,9 @@
     width: 480px;
   }
 }
+
+@media (forced-colors: active) {
+  .toast {
+    border: 1px solid;
+  }
+}

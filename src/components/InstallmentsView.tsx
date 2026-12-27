@@ -123,7 +123,12 @@ export function InstallmentsView({ leadDays }: { leadDays: number }) {
                 amountNote="per payment"
                 actions={
                   <>
-                    {!isComplete && (
+                    {isComplete ? (
+                      <span className="row-note">
+                        <CheckIcon size={17} /> All {installment.totalPayments}{' '}
+                        payments made
+                      </span>
+                    ) : (
                       <button
                         className="row-mark"
                         onClick={() => pay(installment)}
@@ -205,8 +210,8 @@ export function InstallmentsView({ leadDays }: { leadDays: number }) {
 
       {pendingDelete && (
         <ConfirmDialog
-          title="Delete plan"
-          message={`Delete “${pendingDelete.name}”? This can't be undone.`}
+          title={`Delete ${pendingDelete.name}?`}
+          message="This can't be undone."
           confirmLabel="Delete"
           danger
           onConfirm={confirmDelete}

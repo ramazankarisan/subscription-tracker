@@ -38,8 +38,9 @@
 
 .head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
   padding: 14px 16px 13px 14px;
 }
 
@@ -47,9 +48,9 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 2.875rem;
-  height: 2.875rem;
-  font-size: 1.3125rem;
+  width: 46px;
+  height: 46px;
+  font-size: 21px;
   font-weight: 700;
   color: var(--on-item);
   background: var(--item);
@@ -57,7 +58,8 @@
 }
 
 .what {
-  flex: 1;
+  /* With enlarged text the price drops below instead of squeezing the name. */
+  flex: 1 1 7rem;
   min-width: 0;
 }
 
@@ -84,19 +86,19 @@
 
 .late {
   display: inline-block;
-  padding: 0 6px 1px;
-  font-size: 0.8125rem;
-  font-weight: 600;
+  padding: 1px 7px 2px;
+  font-size: 0.875rem;
+  font-weight: 700;
   white-space: nowrap;
   color: var(--on-late);
   background: var(--late);
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
 .price {
-  flex: none;
   display: grid;
   justify-items: end;
+  margin-left: auto;
 }
 
 .amount {
@@ -167,10 +169,32 @@
   color: var(--text);
 }
 
+/* Leads to the provider's own page, which an arrow alone does not say. */
+.actions > :global(.row-link) {
+  width: auto;
+  padding-inline: 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* A finished plan has no button to press here. */
+.actions > :global(.row-note) {
+  flex: 1;
+  font-size: 0.875rem;
+  background: none;
+  cursor: default;
+}
+
 /* Keeps four actions and the label on one line on the narrowest phones. */
 @media (max-width: 345px) {
-  .actions > :not(:global(.row-mark)) {
+  .actions > :not(:global(.row-mark), :global(.row-note)) {
     width: 44px;
+    padding: 4px;
+  }
+
+  .actions > :global(.row-link) span {
+    display: none;
   }
 }
 
@@ -187,10 +211,9 @@
   outline-color: var(--on-item);
 }
 
-.finished .actions {
-  justify-content: flex-end;
-}
-
-.finished .actions > :first-child {
-  border-left: 1.5px solid var(--bg);
+/* Windows high contrast drops the fills; draw the edges instead. */
+@media (forced-colors: active) {
+  .row {
+    border: 1px solid;
+  }
 }

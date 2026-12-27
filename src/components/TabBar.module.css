@@ -25,7 +25,8 @@
   color: var(--text-muted);
   background: none;
   border: none;
-  font-size: 0.8125rem;
+  /* Grows with the text size only as far as four labels fit side by side. */
+  font-size: min(0.8125rem, 17px);
   font-weight: 500;
   cursor: pointer;
   transition: color 0.15s;

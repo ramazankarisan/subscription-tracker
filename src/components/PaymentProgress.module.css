@@ -31,3 +31,16 @@
   height: 100%;
   transition: width 0.2s;
 }
+
+@media (forced-colors: active) {
+  .pips span,
+  .track {
+    border: 1px solid;
+  }
+
+  .pips .paid,
+  .fill {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}

@@ -110,3 +110,9 @@
 .icon-button-danger:hover {
   color: var(--late-text);
 }
+
+@media (forced-colors: active) {
+  .button {
+    border: 1px solid;
+  }
+}

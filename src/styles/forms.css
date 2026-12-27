@@ -72,5 +72,9 @@
   display: flex;
   justify-content: flex-end;
   gap: 10px;
-  margin-top: 4px;
+  /* Save stays in reach when the form is taller than the screen. */
+  position: sticky;
+  bottom: 0;
+  padding-block: 10px;
+  background: var(--bg);
 }

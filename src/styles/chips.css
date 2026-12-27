@@ -31,3 +31,11 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+
+@media (forced-colors: active) {
+  .chip-active {
+    color: HighlightText;
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}

@@ -363,8 +363,8 @@ export function SettingsView() {
         <div className={styles.group}>
           <h2>Due soon</h2>
           <p className="hint">
-            Home lists what is due within this many days, and your lists give
-            those items a filled button. Your emails stay the same.
+            Home shows what is due within this many days, and your lists
+            highlight it. This doesn't change your emails.
           </p>
           <label className={`field ${styles.short}`}>
             <span>Show anything due within (days)</span>

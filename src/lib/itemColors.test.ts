@@ -21,6 +21,18 @@ describe('assignItemColors', () => {
     expect(Math.max(...uses) - Math.min(...uses)).toBeLessThanOrEqual(1);
   });
 
+  it('leaves items on their own pick alone when another one goes', () => {
+    const names = ['Netflix', 'Gym', 'Spotify', 'iCloud', 'Prime', 'Sofa'];
+    const alone = (name: string) => assignItemColors(items([name])).get(name);
+    const before = assignItemColors(items(names));
+    const after = assignItemColors(items(names.slice(1)));
+    for (const name of names.slice(1)) {
+      if (before.get(name) === alone(name)) {
+        expect(after.get(name)).toBe(before.get(name));
+      }
+    }
+  });
+
   it('keeps existing colours when an item is added', () => {
     const before = assignItemColors(items(['Netflix', 'Gym']));
     const after = assignItemColors(items(['Netflix', 'Gym', 'Spotify']));

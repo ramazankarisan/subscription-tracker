@@ -41,10 +41,22 @@
   background: var(--bg);
 }
 
+.header button {
+  flex: none;
+}
+
 .header h2 {
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 1.375rem;
 }
 
 .body {
-  padding: 4px var(--space-xl) calc(20px + env(safe-area-inset-bottom));
+  padding: 4px var(--space-xl) calc(10px + env(safe-area-inset-bottom));
+}
+
+@media (forced-colors: active) {
+  .modal {
+    border: 1px solid;
+  }
 }
