@@ -1,7 +1,7 @@
 /* Global feedback primitive: result messages. Shared by Dashboard, Settings, AuthGate. */
 .status {
   margin: 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
 }
 

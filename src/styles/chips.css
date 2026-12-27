@@ -1,8 +1,8 @@
-/* Global design-system primitive: chips (toggles). Documented in DESIGN.md §5. */
+/* Global design-system primitive: chips (toggles). Documented in DESIGN.md. */
 .chip {
   min-height: 44px;
   padding: 8px 13px;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 500;
   color: var(--text);
   background: none;
@@ -21,13 +21,21 @@
 
 .chip-active {
   font-weight: 600;
-  color: var(--on-accent);
-  background: var(--accent);
-  border-color: var(--accent);
+  color: var(--on-ink);
+  background: var(--text);
+  border-color: var(--text);
 }
 
 .chip-row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+@media (forced-colors: active) {
+  .chip-active {
+    color: HighlightText;
+    background: Highlight;
+    forced-color-adjust: none;
+  }
 }

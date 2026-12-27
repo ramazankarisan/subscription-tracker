@@ -3,7 +3,7 @@ import {
   daysUntil,
   isValidIso,
   nextInstallmentDate,
-  calendarParts,
+  formatDueDay,
   formatDayAhead,
   relativeDayLabel,
   rollForwardToFuture,
@@ -65,17 +65,20 @@ describe('nextInstallmentDate', () => {
   });
 });
 
-describe('calendarParts', () => {
-  it('splits a date into the pieces of a calendar block', () => {
-    expect(calendarParts('2026-07-05')).toEqual({
-      weekday: 'Sun',
-      day: '5',
-      month: 'Jul',
-    });
+describe('formatDueDay', () => {
+  it('shows weekday, day and month, and no year nearby', () => {
+    const label = formatDueDay('2026-07-05');
+    expect(label).toContain('Sun');
+    expect(label).toContain('5');
+    expect(label).not.toContain('2026');
   });
 
-  it('stays readable for an unparseable date', () => {
-    expect(calendarParts('')).toEqual({ weekday: '', day: '–', month: '' });
+  it('adds the year when the date is far off', () => {
+    expect(formatDueDay('2027-06-05')).toContain('2027');
+  });
+
+  it('survives an invalid date', () => {
+    expect(formatDueDay('')).toBe('—');
   });
 });
 
@@ -90,8 +93,8 @@ describe('relativeDayLabel', () => {
   it('renders friendly relative phrases', () => {
     expect(relativeDayLabel('2026-07-01')).toBe('Today');
     expect(relativeDayLabel('2026-07-02')).toBe('Tomorrow');
-    expect(relativeDayLabel('2026-06-30')).toBe('Yesterday');
-    expect(relativeDayLabel('2026-07-06')).toBe('in 5 days');
+    expect(relativeDayLabel('2026-06-30')).toBe('1 day late');
+    expect(relativeDayLabel('2026-07-06')).toBe('In 5 days');
     expect(relativeDayLabel('2026-06-28')).toBe('3 days late');
   });
 });

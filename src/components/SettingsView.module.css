@@ -1,14 +1,22 @@
+.groups {
+  display: grid;
+  gap: var(--space-md);
+  max-width: 680px;
+  padding: 0 var(--space-md);
+}
+
 .group {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 14px;
-  padding: 20px var(--space-xl) 24px;
-  border-top: 1px solid var(--line);
+  padding: 18px var(--space-lg) 20px;
+  background: var(--surface-1);
+  border-radius: var(--radius-box);
 }
 
 .group h2 {
-  font-size: 19px;
+  font-size: 1.0625rem;
 }
 
 .group :global(.field) {
@@ -53,5 +61,5 @@
 
 .passkeyMeta small {
   color: var(--text-muted);
-  font-size: 13px;
+  font-size: 0.8125rem;
 }

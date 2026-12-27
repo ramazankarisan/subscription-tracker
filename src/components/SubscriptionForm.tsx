@@ -5,6 +5,7 @@
 import { useState, type FormEvent } from 'react';
 
 import { todayIso } from '../lib/dates';
+import { amountInput } from '../lib/money';
 import type { BillingCycle, Subscription } from '../types';
 
 const CYCLE_OPTIONS: Array<{ value: BillingCycle; label: string }> = [
@@ -27,7 +28,7 @@ export function SubscriptionForm({
   onCancel,
 }: SubscriptionFormProps) {
   const [name, setName] = useState(initial?.name ?? '');
-  const [cost, setCost] = useState(initial ? String(initial.cost) : '');
+  const [cost, setCost] = useState(initial ? amountInput(initial.cost) : '');
   const [cycle, setCycle] = useState<BillingCycle>(initial?.cycle ?? 'monthly');
   const [customIntervalDays, setCustomIntervalDays] = useState(
     initial?.customIntervalDays ? String(initial.customIntervalDays) : '30',

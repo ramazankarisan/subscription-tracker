@@ -21,13 +21,12 @@
   justify-content: center;
   gap: 4px;
   min-height: 62px;
-  margin-top: -1px;
   padding: 6px 6px 8px;
   color: var(--text-muted);
   background: none;
   border: none;
-  border-top: 3px solid transparent;
-  font-size: 13px;
+  /* Grows with the text size only as far as four labels fit side by side. */
+  font-size: min(0.8125rem, 17px);
   font-weight: 500;
   cursor: pointer;
   transition: color 0.15s;
@@ -41,9 +40,52 @@
   outline-offset: -4px;
 }
 
+/* Filled in, not only darker, so it reads at a glance. */
+.tabActive svg {
+  fill: color-mix(in srgb, currentColor 22%, transparent);
+  stroke-width: 2.4;
+}
+
 .tabActive,
 .tabActive:hover {
-  color: var(--accent);
-  font-weight: 700;
-  border-top-color: var(--accent);
+  color: var(--text);
+  font-weight: 600;
+}
+
+@media (min-width: 56.25em) {
+  .bar {
+    top: 0;
+    left: max(0px, calc(50vw - 35rem));
+    right: auto;
+    flex-direction: column;
+    gap: 4px;
+    width: 13.5rem;
+    margin: 0;
+    padding: 40px 12px;
+    border-top: none;
+  }
+
+  .tab svg {
+    flex: none;
+  }
+
+  .tab {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 46px;
+    padding: 8px 14px;
+    font-size: 0.9375rem;
+    border-radius: var(--radius);
+  }
+
+  .tab:hover {
+    background: var(--surface-1);
+  }
+
+  .tabActive,
+  .tabActive:hover {
+    background: var(--surface-2);
+  }
 }

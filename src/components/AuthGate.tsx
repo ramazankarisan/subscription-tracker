@@ -91,7 +91,11 @@ function SignIn() {
     });
     if (error) {
       setState('error');
-      setMessage(error.message);
+      setMessage(
+        error.name === 'AuthRetryableFetchError'
+          ? "Couldn't send the code. Check your connection and try again."
+          : error.message,
+      );
     } else {
       setStage('code');
       setState('idle');
@@ -245,5 +249,16 @@ function ConfigNeeded() {
 }
 
 function Centered({ children }: { children: ReactNode }) {
-  return <div className={styles.screen}>{children}</div>;
+  return (
+    <main className={styles.screen}>
+      <img
+        className={styles.mark}
+        src={`${import.meta.env.BASE_URL}favicon.svg`}
+        alt=""
+        width={64}
+        height={64}
+      />
+      {children}
+    </main>
+  );
 }

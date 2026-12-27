@@ -19,7 +19,7 @@
   align-items: center;
   gap: 16px;
   padding: 4px 18px 4px 16px;
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--on-ink);
   background: var(--text);
   border-radius: var(--radius);
@@ -37,4 +37,19 @@
   font-weight: 600;
   text-decoration-color: currentColor;
   outline-color: currentColor;
+}
+
+@media (min-width: 56.25em) {
+  .region {
+    /* Centred on the content, not on the side menu. */
+    left: calc(50% + 6.75rem);
+    bottom: 24px;
+    width: 480px;
+  }
+}
+
+@media (forced-colors: active) {
+  .toast {
+    border: 1px solid;
+  }
 }

@@ -22,6 +22,8 @@ export default defineConfig({
         image: 'public/favicon.svg',
         preset: 'minimal-2023',
       },
+      // The sign-in screen shows it, so it has to be there offline.
+      includeAssets: ['favicon.svg'],
       manifest: {
         name: 'SubTrack: subscriptions and installments',
         short_name: 'SubTrack',

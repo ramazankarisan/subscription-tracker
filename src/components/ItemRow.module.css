@@ -1,137 +1,227 @@
 .row {
-  display: grid;
-  grid-template-columns: 54px minmax(0, 1fr);
-  gap: 12px;
-  padding: 14px 13px;
-  border: 1.5px solid var(--edge);
-  border-radius: var(--radius);
-}
+  --item: var(--item-0);
+  /* Text and lines borrow the item's hue instead of sitting grey on colour. */
+  --item-muted: color-mix(in srgb, var(--text) 78%, var(--item));
 
-.date {
-  align-self: start;
-  padding: 6px 0 7px;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.15;
-  text-align: center;
-  background: var(--surface-2);
-  border-radius: var(--radius);
-}
+  --item-mark: color-mix(in srgb, #fff var(--item-lift), var(--item));
 
-.date b {
-  display: block;
-  font-size: 27px;
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-}
-
-.due .date {
-  color: var(--on-due);
-  background: var(--due);
-}
-
-.late .date {
-  color: var(--on-late);
-  background: var(--late);
-}
-
-/* A finished plan has no date left to show. */
-.done {
-  display: grid;
-  align-self: start;
-  justify-items: center;
-  gap: 3px;
-  padding: 12px 0 10px;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ok);
-  background: var(--ok-soft);
-  border-radius: var(--radius);
-}
-
-.actions {
-  grid-column: 1 / -1;
   display: flex;
-  gap: 8px;
+  flex-direction: column;
+  overflow: hidden;
+  container-type: inline-size;
+  background: color-mix(in srgb, var(--item) var(--item-tint), var(--bg));
+  border-radius: var(--radius-box);
 }
 
-/* The one main action stays left, the tools go right. */
-.actions > :global(.button) {
-  margin-right: auto;
+.row[data-color='1'] {
+  --item: var(--item-1);
+}
+.row[data-color='2'] {
+  --item: var(--item-2);
+}
+.row[data-color='3'] {
+  --item: var(--item-3);
+}
+.row[data-color='4'] {
+  --item: var(--item-4);
+}
+.row[data-color='5'] {
+  --item: var(--item-5);
+}
+.row[data-color='6'] {
+  --item: var(--item-6);
 }
 
-.actions > :global(.icon-button):first-child {
-  margin-left: auto;
+/* Paid off: the colour has done its job. */
+.row.finished {
+  --item: var(--item-done);
 }
 
-/* Keeps four actions on one line on the narrowest phones. */
-@media (max-width: 345px) {
-  .actions {
-    gap: 4px;
-  }
-
-  .actions > :global(.button) {
-    gap: 5px;
-    padding-inline: 8px;
-  }
-
-  .actions > :global(.icon-button) {
-    width: 38px;
-  }
-}
-
-.line {
+.head {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 14px 16px 13px 14px;
+}
+
+.tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--on-item);
+  background: var(--item);
+  border-radius: var(--radius);
+}
+
+.what {
+  /* With enlarged text the price drops below instead of squeezing the name. */
+  flex: 1 1 7rem;
+  min-width: 0;
 }
 
 .name {
   /* Let a long name wrap instead of pushing the amount off-screen. */
-  min-width: 0;
   overflow-wrap: anywhere;
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
   text-wrap: wrap;
 }
 
-.amount {
-  font-size: 17px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
 .meta {
-  flex-wrap: wrap;
-  column-gap: 12px;
-  row-gap: 0;
-  color: var(--text-muted);
-  font-size: 14px;
+  margin: 2px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--item-muted);
 }
 
-.meta span {
+.meta time {
   white-space: nowrap;
+}
+
+.late {
+  display: inline-block;
+  padding: 1px 7px 2px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--on-late);
+  background: var(--late);
+  border-radius: 6px;
+}
+
+.price {
+  display: grid;
+  justify-items: end;
+  margin-left: auto;
+}
+
+.amount {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 /* A finished plan's amount is history, not something to pay. */
 .finished .amount {
   font-weight: 400;
-  color: var(--text-muted);
+  color: var(--item-muted);
 }
 
-.when {
-  display: inline-block;
+.more {
+  display: grid;
+  gap: 6px;
+  padding: 0 16px 13px 14px;
 }
 
-.when::first-letter {
-  text-transform: uppercase;
+.more :global(.hint) {
+  color: var(--item-muted);
 }
 
-.late .when {
+.actions {
+  display: flex;
+  /* Large text drops the tools to a second line. */
+  flex-wrap: wrap;
+  /* Boxes side by side share a height, so the strips line up. */
+  margin-top: auto;
+}
+
+.actions > * {
+  flex: 1 0 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 46px;
+  padding: 4px;
+  color: var(--item-muted);
+  background: none;
+  border: none;
+  border-top: 1.5px solid var(--bg);
+  border-left: 1.5px solid var(--bg);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.actions > :first-child {
+  border-left: none;
+}
+
+.actions > :hover {
+  background: color-mix(in srgb, var(--item) 18%, transparent);
+}
+
+/* Pressed; the note of a paid-off plan is not a button. */
+.actions > :not(:global(.row-note)):active {
+  filter: brightness(0.92);
+}
+
+/* The strip clips its box, so the ring goes inside. */
+.actions > :focus-visible {
+  outline-offset: -4px;
+}
+
+/* Mark paid / Mark renewed takes the space the tools leave. */
+.actions > :global(.row-mark) {
+  flex: 1000 0 auto;
+  padding-inline: 8px;
+  font-size: 0.9375rem;
   font-weight: 600;
-  color: var(--late-text);
+  color: var(--text);
+}
+
+/* Leads to the provider's own page, which an arrow alone does not say. */
+.actions > :global(.row-link) {
+  flex-basis: auto;
+  padding-inline: 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+/* A finished plan has no button to press here. */
+.actions > :global(.row-note) {
+  flex: 1000 1 auto;
+  font-size: 0.875rem;
+  background: none;
+  cursor: default;
+}
+
+/* Keeps four actions on one line when the box itself is narrow. */
+@container (max-width: 340px) {
+  .actions > :not(:global(.row-mark), :global(.row-note)) {
+    flex-basis: 44px;
+    padding: 4px;
+  }
+
+  .actions > :global(.row-link) span {
+    display: none;
+  }
+}
+
+.due .actions > :global(.row-mark) {
+  color: var(--on-item);
+  background: color-mix(in srgb, var(--item) 90%, #000);
+}
+
+.due .actions > :global(.row-mark):hover {
+  background: color-mix(in srgb, var(--item) 78%, #000);
+}
+
+.due .actions > :global(.row-mark):focus-visible {
+  outline-color: var(--on-item);
+}
+
+/* Windows high contrast drops the fills; draw the edges instead. */
+@media (forced-colors: active) {
+  .row {
+    border: 1px solid;
+  }
 }

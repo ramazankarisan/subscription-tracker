@@ -25,7 +25,7 @@ function AppShell() {
         <div className={styles.syncBanner} role="alert">
           <span>{syncError}</span>
           <button
-            className="icon-button icon-button-plain"
+            className="icon-button"
             onClick={dismissSyncError}
             aria-label="Dismiss"
           >
@@ -33,6 +33,8 @@ function AppShell() {
           </button>
         </div>
       )}
+
+      <TabBar active={tab} onChange={setTab} />
 
       <main className={styles.main}>
         {tab === 'dashboard' && <Dashboard onNavigate={setTab} />}
@@ -44,8 +46,6 @@ function AppShell() {
         )}
         {tab === 'settings' && <SettingsView />}
       </main>
-
-      <TabBar active={tab} onChange={setTab} />
     </div>
   );
 }

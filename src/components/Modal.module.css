@@ -15,6 +15,8 @@
   outline: none;
   max-height: 92dvh;
   overflow-y: auto;
+  /* Keeps a focused field clear of the fixed title and buttons. */
+  scroll-padding-block: 72px calc(80px + env(safe-area-inset-bottom));
   background: var(--bg);
   border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
 }
@@ -41,10 +43,23 @@
   background: var(--bg);
 }
 
+.header button {
+  flex: none;
+}
+
 .header h2 {
-  font-size: 22px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 1.375rem;
 }
 
 .body {
-  padding: 4px var(--space-xl) calc(20px + env(safe-area-inset-bottom));
+  /* Every sheet ends in .form-actions, which brings the bottom space. */
+  padding: 4px var(--space-xl) 0;
+}
+
+@media (forced-colors: active) {
+  .modal {
+    border: 1px solid;
+  }
 }

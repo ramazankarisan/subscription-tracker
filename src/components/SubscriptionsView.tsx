@@ -5,6 +5,7 @@ import { useState } from 'react';
 
 import { daysUntil } from '../lib/dates';
 import { formatCurrency } from '../lib/format';
+import { monthlyTotal } from '../lib/money';
 import { useAppData } from '../state/useAppData';
 import type { BillingCycle, Subscription } from '../types';
 import { ConfirmDialog } from './ConfirmDialog';
@@ -18,6 +19,7 @@ import {
 import { ItemRow } from './ItemRow';
 import { Modal } from './Modal';
 import { SubscriptionForm } from './SubscriptionForm';
+import { useItemColors } from './useItemColors';
 import { useMarkDone } from './useMarkDone';
 
 const CYCLE_LABEL: Record<BillingCycle, string> = {
@@ -43,6 +45,7 @@ export function SubscriptionsView({ leadDays }: { leadDays: number }) {
     deleteSubscription,
   } = useAppData();
   const { renew, dismiss, toast } = useMarkDone();
+  const colors = useItemColors();
 
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editing, setEditing] = useState<Subscription | null>(null);
@@ -82,7 +85,18 @@ export function SubscriptionsView({ leadDays }: { leadDays: number }) {
   return (
     <section>
       <div className="view-header">
-        <h1>Subscriptions</h1>
+        <div>
+          <h1>Subscriptions</h1>
+          {subscriptions.length > 0 && (
+            <p>
+              {formatCurrency(
+                monthlyTotal(subscriptions),
+                subscriptions[0].currency,
+              )}{' '}
+              a month
+            </p>
+          )}
+        </div>
         <button className="button button-primary" onClick={openAdd}>
           <PlusIcon size={18} /> Add
         </button>
@@ -99,33 +113,33 @@ export function SubscriptionsView({ leadDays }: { leadDays: number }) {
               key={subscription.id}
               dueDate={subscription.nextRenewal}
               leadDays={leadDays}
+              color={colors.get(subscription.id)}
               name={subscription.name}
               amount={formatCurrency(subscription.cost, subscription.currency)}
               amountNote={cycleSuffix(subscription)}
               actions={
                 <>
                   <button
-                    className="button button-soft"
+                    className="row-mark"
                     onClick={() => renew(subscription)}
                     aria-label={`Mark renewed: ${subscription.name}`}
                     title="Advance to the next renewal date"
                   >
-                    <CheckIcon size={16} /> Mark renewed
+                    <CheckIcon size={17} /> Mark renewed
                   </button>
                   {subscription.cancelUrl && (
                     <a
-                      className="icon-button"
                       href={subscription.cancelUrl}
                       target="_blank"
                       rel="noreferrer"
                       aria-label={`Open cancel link for ${subscription.name}`}
                       title="Open cancel link"
+                      className="row-link"
                     >
-                      <ExternalLinkIcon size={18} />
+                      <ExternalLinkIcon size={17} /> <span>Cancel</span>
                     </a>
                   )}
                   <button
-                    className="icon-button"
                     onClick={() => openEdit(subscription)}
                     title="Edit"
                     aria-label={`Edit ${subscription.name}`}
@@ -133,7 +147,6 @@ export function SubscriptionsView({ leadDays }: { leadDays: number }) {
                     <EditIcon size={18} />
                   </button>
                   <button
-                    className="icon-button icon-button-danger"
                     onClick={() => {
                       dismiss();
                       setPendingDelete(subscription);
@@ -173,8 +186,8 @@ export function SubscriptionsView({ leadDays }: { leadDays: number }) {
 
       {pendingDelete && (
         <ConfirmDialog
-          title="Delete subscription"
-          message={`Delete “${pendingDelete.name}”? This can't be undone.`}
+          title={`Delete ${pendingDelete.name}?`}
+          message="This can't be undone."
           confirmLabel="Delete"
           danger
           onConfirm={confirmDelete}

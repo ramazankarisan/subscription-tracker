@@ -103,35 +103,20 @@ export function nextInstallmentDate(
   return format(next, 'yyyy-MM-dd');
 }
 
-/** Human-friendly date, e.g. "1 Jul 2026", in the user's locale. */
-export function formatDate(iso: string): string {
+/** Past this, a day and month alone could be read as the wrong year. */
+const FAR_DAYS = 300;
+
+/** A due day for a list, e.g. "Tue 29 Dec", with the year only when far off. */
+export function formatDueDay(iso: string): string {
   if (!isValidIso(iso)) {
     return '—';
   }
   return parseISO(iso).toLocaleDateString(undefined, {
+    weekday: 'short',
     day: 'numeric',
     month: 'short',
-    year: 'numeric',
+    year: Math.abs(daysUntil(iso)) > FAR_DAYS ? 'numeric' : undefined,
   });
-}
-
-/** The pieces of a calendar block, e.g. { "Sat", "4", "Jul" }, in the user's locale. */
-export function calendarParts(iso: string): {
-  weekday: string;
-  day: string;
-  month: string;
-} {
-  if (!isValidIso(iso)) {
-    return { weekday: '', day: '–', month: '' };
-  }
-  const date = parseISO(iso);
-  const part = (options: Intl.DateTimeFormatOptions) =>
-    date.toLocaleDateString(undefined, options);
-  return {
-    weekday: part({ weekday: 'short' }),
-    day: String(date.getDate()),
-    month: part({ month: 'short' }),
-  };
 }
 
 /** The day `days` from today, e.g. "2 January", in the user's locale. */
@@ -142,7 +127,7 @@ export function formatDayAhead(days: number): string {
   });
 }
 
-/** A short relative phrase: "Today", "Tomorrow", "in 5 days", "3 days late". */
+/** A short relative phrase: "Today", "Tomorrow", "In 5 days", "3 days late". */
 export function relativeDayLabel(iso: string): string {
   const days = daysUntil(iso);
   if (days === 0) {
@@ -152,10 +137,10 @@ export function relativeDayLabel(iso: string): string {
     return 'Tomorrow';
   }
   if (days === -1) {
-    return 'Yesterday';
+    return '1 day late';
   }
   if (days > 1) {
-    return `in ${days} days`;
+    return `In ${days} days`;
   }
   return `${Math.abs(days)} days late`;
 }

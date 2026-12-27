@@ -1,29 +1,25 @@
 /**
- * One dated line in a list: the due date leads as a calendar block, then name,
- * amount and whatever the view adds below. The block's fill is the status
- * (yellow due soon, red overdue), always repeated in words beside it.
+ * One subscription or plan as a box in its own colour: initial, name, date and
+ * amount, whatever the view adds, then the buttons as a strip along the bottom.
+ * Red is kept for the "late" label, which is always words too.
  */
 import type { ReactNode } from 'react';
 
-import {
-  calendarParts,
-  daysUntil,
-  formatDate,
-  relativeDayLabel,
-} from '../lib/dates';
-import { CheckIcon } from './icons';
+import { daysUntil, formatDueDay, relativeDayLabel } from '../lib/dates';
 import styles from './ItemRow.module.css';
 
 interface ItemRowProps {
   /** Null once a plan is fully paid. */
   dueDate: string | null;
   leadDays: number;
+  /** From useItemColors. */
+  color: number | undefined;
   name: string;
   amount: string;
   /** Quiet text under the amount, e.g. "per month". */
   amountNote?: string;
   /** Buttons along the bottom of the box. */
-  actions?: ReactNode;
+  actions: ReactNode;
   children?: ReactNode;
 }
 
@@ -31,43 +27,30 @@ function toneClass(dueDate: string | null, leadDays: number): string {
   if (dueDate === null) {
     return styles.finished;
   }
-  const days = daysUntil(dueDate);
-  if (days < 0) {
-    return styles.late;
-  }
-  return days <= leadDays ? styles.due : '';
+  return daysUntil(dueDate) <= leadDays ? styles.due : '';
 }
 
-/** Past this, a day and month alone could be read as the wrong year. */
-const FAR_DAYS = 300;
-
-function whenLabel(dueDate: string | null): string {
+function When({ dueDate }: { dueDate: string | null }) {
   if (dueDate === null) {
-    return 'Nothing left to pay';
+    return 'Paid off';
   }
+  const day = <time dateTime={dueDate}>{formatDueDay(dueDate)}</time>;
   const relative = relativeDayLabel(dueDate);
-  return Math.abs(daysUntil(dueDate)) > FAR_DAYS
-    ? `${formatDate(dueDate)}, ${relative}`
-    : relative;
-}
-
-function DateBlock({ iso }: { iso: string }) {
-  const { weekday, day, month } = calendarParts(iso);
-  return (
-    <time className={styles.date} dateTime={iso}>
-      <span aria-hidden="true">
-        {weekday}
-        <b>{day}</b>
-        {month}
-      </span>
-      <span className="visually-hidden">Due {formatDate(iso)}</span>
-    </time>
+  return daysUntil(dueDate) < 0 ? (
+    <>
+      <span className={styles.late}>{relative}</span> {day}
+    </>
+  ) : (
+    <>
+      {relative}, {day}
+    </>
   );
 }
 
 export function ItemRow({
   dueDate,
   leadDays,
+  color = 0,
   name,
   amount,
   amountNote,
@@ -75,27 +58,27 @@ export function ItemRow({
   children,
 }: ItemRowProps) {
   return (
-    <li className={`${styles.row} ${toneClass(dueDate, leadDays)}`}>
-      {dueDate === null ? (
-        <span className={styles.done}>
-          <CheckIcon size={20} />
-          Paid
+    <li
+      className={`${styles.row} ${toneClass(dueDate, leadDays)}`}
+      data-color={color}
+    >
+      <div className={styles.head}>
+        <span className={styles.tile} aria-hidden="true">
+          {[...name.trim()][0]?.toUpperCase()}
         </span>
-      ) : (
-        <DateBlock iso={dueDate} />
-      )}
-      <div>
-        <div className={styles.line}>
+        <div className={styles.what}>
           <h2 className={styles.name}>{name}</h2>
+          <p className={styles.meta}>
+            <When dueDate={dueDate} />
+          </p>
+        </div>
+        <div className={styles.price}>
           <span className={styles.amount}>{amount}</span>
+          {amountNote && <span className={styles.meta}>{amountNote}</span>}
         </div>
-        <div className={`${styles.line} ${styles.meta}`}>
-          <span className={styles.when}>{whenLabel(dueDate)}</span>
-          {amountNote && <span>{amountNote}</span>}
-        </div>
-        {children}
       </div>
-      {actions && <div className={styles.actions}>{actions}</div>}
+      {children && <div className={styles.more}>{children}</div>}
+      <div className={styles.actions}>{actions}</div>
     </li>
   );
 }

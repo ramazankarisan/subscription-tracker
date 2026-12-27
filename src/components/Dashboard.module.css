@@ -1,14 +1,8 @@
-.action {
-  margin-top: 10px;
-  font-size: 14px;
-}
-
 .totals {
   margin: 0;
-  padding: 16px var(--space-xl);
+  padding: 4px var(--space-xl) 12px;
   display: grid;
   gap: 8px;
-  border-block: 1px solid var(--line);
 }
 
 .totals div {
@@ -20,17 +14,21 @@
 
 .totals dt {
   color: var(--text-muted);
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 
 .totals dd {
   margin: 0;
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 600;
 }
 
 .reminders {
-  padding: 16px var(--space-xl);
+  padding: 0 var(--space-md);
+}
+
+.reminders :global(.hint) {
+  padding-inline: var(--space-sm);
 }
 
 .reminders :global(.status) {
@@ -48,4 +46,37 @@
 .firstRun p {
   margin: 0 0 20px;
   max-width: 44ch;
+}
+
+@media (min-width: 56.25em) {
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .columns :global(.row-list) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .summary {
+    margin-right: var(--space-md);
+    padding: 16px 4px 12px;
+    background: var(--surface-1);
+    border-radius: var(--radius-box);
+  }
+
+  .totals {
+    padding-inline: var(--space-md);
+  }
+
+  .reminders :global(.hint) {
+    padding-inline: 0;
+  }
+}
+
+.clear {
+  font-weight: 600;
+  color: var(--text);
 }
