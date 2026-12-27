@@ -1,10 +1,18 @@
+.groups {
+  display: grid;
+  gap: 10px;
+  max-width: 680px;
+  padding: 0 var(--space-md);
+}
+
 .group {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 14px;
-  padding: 20px var(--space-xl) 24px;
-  border-top: 1px solid var(--line);
+  padding: 18px var(--space-lg) 20px;
+  background: var(--surface-1);
+  border-radius: var(--radius-box);
 }
 
 .group h2 {

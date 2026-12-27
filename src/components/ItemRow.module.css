@@ -5,6 +5,8 @@
 
   --item-mark: color-mix(in srgb, #fff var(--item-lift), var(--item));
 
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
   background: color-mix(in srgb, var(--item) var(--item-tint), var(--bg));
   border-radius: var(--radius-box);
@@ -122,6 +124,8 @@
 
 .actions {
   display: flex;
+  /* Boxes side by side share a height, so the strips line up. */
+  margin-top: auto;
   border-top: 1.5px solid var(--bg);
 }
 

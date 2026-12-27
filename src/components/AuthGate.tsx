@@ -245,5 +245,16 @@ function ConfigNeeded() {
 }
 
 function Centered({ children }: { children: ReactNode }) {
-  return <div className={styles.screen}>{children}</div>;
+  return (
+    <main className={styles.screen}>
+      <img
+        className={styles.mark}
+        src={`${import.meta.env.BASE_URL}favicon.svg`}
+        alt=""
+        width={64}
+        height={64}
+      />
+      {children}
+    </main>
+  );
 }

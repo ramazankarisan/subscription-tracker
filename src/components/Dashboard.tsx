@@ -6,7 +6,7 @@
  */
 import { useState } from 'react';
 
-import { formatDayAhead } from '../lib/dates';
+import { formatDayAhead, formatDueDay } from '../lib/dates';
 import { formatCurrency } from '../lib/format';
 import { leftToPay, monthlyTotal } from '../lib/money';
 import { getDueItems, type DueItem } from '../lib/reminders';
@@ -27,6 +27,21 @@ function nothingDueLabel(leadDays: number): string {
   return leadDays === 1
     ? 'Nothing due today or tomorrow.'
     : `Nothing due in the next ${leadDays} days.`;
+}
+
+function itemName(item: DueItem): string {
+  return item.kind === 'subscription'
+    ? item.subscription.name
+    : item.installment.name;
+}
+
+function itemAmount(item: DueItem): string {
+  return item.kind === 'subscription'
+    ? formatCurrency(item.subscription.cost, item.subscription.currency)
+    : formatCurrency(
+        item.installment.amountPerPayment,
+        item.installment.currency,
+      );
 }
 
 export function Dashboard({
@@ -51,6 +66,8 @@ export function Dashboard({
 
   const hasData = subscriptions.length > 0 || installments.length > 0;
   const dueItems = getDueItems(data, leadDays);
+  // With nothing due, say what comes after the window.
+  const next = getDueItems(data, Infinity)[0];
 
   // Totals are summed numerically; the label uses the first item's currency.
   // For a single-currency setup (the common case) this is exact.
@@ -135,82 +152,100 @@ export function Dashboard({
         </div>
       </div>
 
-      {dueItems.length === 0 ? (
-        <p className="empty-state">{nothingDueLabel(leadDays)}</p>
-      ) : (
-        <ul className="row-list">
-          {dueItems.map((item) => (
-            <DueRow
-              key={`${item.kind}-${item.id}`}
-              item={item}
-              leadDays={leadDays}
-              color={colors.get(item.id)}
-              onDone={() =>
-                item.kind === 'subscription'
-                  ? renew(item.subscription)
-                  : pay(item.installment)
-              }
-            />
-          ))}
-        </ul>
-      )}
-
-      <dl className={styles.totals}>
-        {subscriptions.length > 0 && (
-          <div>
-            <dt>
-              {subscriptions.length} subscription
-              {subscriptions.length === 1 ? '' : 's'}, per month
-            </dt>
-            <dd>
-              {formatCurrency(monthlyTotal(subscriptions), primaryCurrency)}
-            </dd>
-          </div>
-        )}
-        {installments.length > 0 && (
-          <div>
-            <dt>
-              {activeInstallments.length} plan
-              {activeInstallments.length === 1 ? '' : 's'}, left to pay
-            </dt>
-            <dd>{formatCurrency(leftToPay(installments), primaryCurrency)}</dd>
-          </div>
-        )}
-      </dl>
-
-      <div className={styles.reminders}>
-        {!emailReady ? (
-          <button className="button" onClick={() => onNavigate('settings')}>
-            <MailIcon size={18} /> Set up email reminders
-          </button>
-        ) : sendState === 'sent' ? (
-          <p className="status" role="status">
-            Test email sent to {userEmail}.
+      <div className={styles.columns}>
+        {dueItems.length === 0 ? (
+          <p className="empty-state">
+            {nothingDueLabel(leadDays)}
+            {next && (
+              <>
+                <br />
+                Next is {itemName(next)}, {itemAmount(next)} on{' '}
+                <time dateTime={next.dueDate}>
+                  {formatDueDay(next.dueDate)}
+                </time>
+                .
+              </>
+            )}
           </p>
         ) : (
-          <>
-            <p className="hint">
-              {remindersOff
-                ? 'Reminder emails are off. Turn them on in Settings.'
-                : `Reminders go to ${settings.recipientEmail}.`}
-              {settings.recipientEmail !== userEmail &&
-                ` The test goes to ${userEmail}.`}
-            </p>
-            <button
-              className={`button button-block ${styles.testEmail}`}
-              onClick={handleSendNow}
-              disabled={sendState === 'sending'}
-            >
-              <MailIcon size={18} />
-              {sendState === 'sending' ? 'Sending…' : 'Send a test email'}
-            </button>
-            {sendState === 'error' && (
-              <p className="status status-error" role="alert">
-                {sendError}
-              </p>
-            )}
-          </>
+          <ul className="row-list">
+            {dueItems.map((item) => (
+              <DueRow
+                key={`${item.kind}-${item.id}`}
+                item={item}
+                leadDays={leadDays}
+                color={colors.get(item.id)}
+                onDone={() =>
+                  item.kind === 'subscription'
+                    ? renew(item.subscription)
+                    : pay(item.installment)
+                }
+              />
+            ))}
+          </ul>
         )}
+
+        <div className={styles.summary}>
+          <dl className={styles.totals}>
+            {subscriptions.length > 0 && (
+              <div>
+                <dt>
+                  {subscriptions.length} subscription
+                  {subscriptions.length === 1 ? '' : 's'}, per month
+                </dt>
+                <dd>
+                  {formatCurrency(monthlyTotal(subscriptions), primaryCurrency)}
+                </dd>
+              </div>
+            )}
+            {installments.length > 0 && (
+              <div>
+                <dt>
+                  {activeInstallments.length} plan
+                  {activeInstallments.length === 1 ? '' : 's'}, left to pay
+                </dt>
+                <dd>
+                  {formatCurrency(leftToPay(installments), primaryCurrency)}
+                </dd>
+              </div>
+            )}
+          </dl>
+
+          <div className={styles.reminders}>
+            {!emailReady ? (
+              <button className="button" onClick={() => onNavigate('settings')}>
+                <MailIcon size={18} /> Set up email reminders
+              </button>
+            ) : sendState === 'sent' ? (
+              <p className="status" role="status">
+                Test email sent to {userEmail}.
+              </p>
+            ) : (
+              <>
+                <p className="hint">
+                  {remindersOff
+                    ? 'Reminder emails are off. Turn them on in Settings.'
+                    : `Reminders go to ${settings.recipientEmail}.`}
+                  {settings.recipientEmail !== userEmail &&
+                    ` The test goes to ${userEmail}.`}
+                </p>
+                <button
+                  className={`button button-block ${styles.testEmail}`}
+                  onClick={handleSendNow}
+                  disabled={sendState === 'sending'}
+                >
+                  <MailIcon size={18} />
+                  {sendState === 'sending' ? 'Sending…' : 'Send a test email'}
+                </button>
+                {sendState === 'error' && (
+                  <p className="status status-error" role="alert">
+                    {sendError}
+                  </p>
+                )}
+              </>
+            )}
+          </div>
+        </div>
       </div>
 
       {toast}
@@ -230,7 +265,7 @@ function DueRow({
   onDone: () => void;
 }) {
   const isSubscription = item.kind === 'subscription';
-  const name = isSubscription ? item.subscription.name : item.installment.name;
+  const name = itemName(item);
   const action = isSubscription ? 'Mark renewed' : 'Mark paid';
 
   return (
@@ -239,14 +274,7 @@ function DueRow({
       leadDays={leadDays}
       color={color}
       name={name}
-      amount={
-        isSubscription
-          ? formatCurrency(item.subscription.cost, item.subscription.currency)
-          : formatCurrency(
-              item.installment.amountPerPayment,
-              item.installment.currency,
-            )
-      }
+      amount={itemAmount(item)}
       amountNote={
         isSubscription
           ? undefined

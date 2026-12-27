@@ -47,3 +47,27 @@
   margin: 0 0 20px;
   max-width: 44ch;
 }
+
+@media (min-width: 900px) {
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 12px;
+    align-items: start;
+  }
+
+  .columns :global(.row-list) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .summary {
+    margin-right: var(--space-md);
+    padding: 16px 4px 12px;
+    background: var(--surface-1);
+    border-radius: var(--radius-box);
+  }
+
+  .totals {
+    padding-inline: var(--space-lg);
+  }
+}

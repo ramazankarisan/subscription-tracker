@@ -42,6 +42,7 @@
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--text-muted);
+  text-wrap: pretty;
   /* Notes are user text: a pasted link must wrap, not widen the page. */
   overflow-wrap: anywhere;
 }
@@ -52,5 +53,20 @@
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .row-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .empty-state {
+    margin-inline: var(--space-md);
+  }
+}
+
+.empty-state time {
   white-space: nowrap;
 }

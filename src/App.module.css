@@ -7,13 +7,6 @@
   padding-top: env(safe-area-inset-top);
 }
 
-/* On a wide window the phone column needs an edge to sit in. */
-@media (min-width: 640px) {
-  .app {
-    border-inline: 1px solid var(--line);
-  }
-}
-
 .main {
   flex: 1;
   /* Clears the tab bar plus the undo notice above it. */
@@ -25,7 +18,7 @@
   padding: 8px var(--space-xl);
   font-size: 0.8125rem;
   color: var(--text-muted);
-  background: var(--surface-2);
+  background: var(--surface-1);
 }
 
 .syncBanner {
@@ -51,4 +44,21 @@
 
 .syncBanner button:hover {
   background: none;
+}
+
+/* Wide window: the tab bar becomes a side menu and the lists use the width. */
+@media (min-width: 900px) {
+  .app {
+    max-width: 1120px;
+    padding-left: 216px;
+  }
+
+  .main {
+    padding: 16px 0 96px;
+  }
+
+  .demo {
+    margin: 12px 12px 0;
+    border-radius: var(--radius);
+  }
 }

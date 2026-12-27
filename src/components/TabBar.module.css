@@ -50,3 +50,37 @@
   color: var(--text);
   font-weight: 600;
 }
+
+@media (min-width: 900px) {
+  .bar {
+    top: 0;
+    left: max(0px, calc(50vw - 560px));
+    right: auto;
+    flex-direction: column;
+    gap: 4px;
+    width: 216px;
+    margin: 0;
+    padding: 40px 12px;
+    border-top: none;
+  }
+
+  .tab {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 46px;
+    padding: 8px 14px;
+    font-size: 0.9375rem;
+    border-radius: var(--radius);
+  }
+
+  .tab:hover {
+    background: var(--surface-1);
+  }
+
+  .tabActive,
+  .tabActive:hover {
+    background: var(--surface-2);
+  }
+}

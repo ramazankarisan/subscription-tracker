@@ -38,3 +38,12 @@
   text-decoration-color: currentColor;
   outline-color: currentColor;
 }
+
+@media (min-width: 900px) {
+  .region {
+    /* Centred on the content, not on the side menu. */
+    left: calc(50% + 108px);
+    bottom: 24px;
+    width: 480px;
+  }
+}

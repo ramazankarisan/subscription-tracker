@@ -20,7 +20,14 @@ import { isDemo } from '../lib/demo';
 import { useAppData } from '../state/useAppData';
 import type { AppData } from '../types';
 import { ConfirmDialog } from './ConfirmDialog';
-import { FingerprintIcon, MailIcon, TrashIcon } from './icons';
+import {
+  DownloadIcon,
+  FingerprintIcon,
+  MailIcon,
+  SignOutIcon,
+  TrashIcon,
+  UploadIcon,
+} from './icons';
 import styles from './SettingsView.module.css';
 
 type PasskeyState = 'idle' | 'working' | 'error';
@@ -263,204 +270,214 @@ export function SettingsView() {
         <h1>Settings</h1>
       </div>
 
-      <div className={styles.group}>
-        <h2>Account</h2>
-        <p className="hint">Signed in as {userEmail}.</p>
-        <button className="button" onClick={() => setConfirmSignOut(true)}>
-          Sign out
-        </button>
-      </div>
-
-      <div className={styles.group}>
-        <h2>Due soon</h2>
-        <p className="hint">
-          Home lists what is due inside this window, and your lists mark it
-          yellow. It does not change your emails.
-        </p>
-        <label className={`field ${styles.short}`}>
-          <span>Show anything due within (days)</span>
-          <input
-            type="number"
-            inputMode="numeric"
-            min="0"
-            max={MAX_LEAD_DAYS}
-            value={leadDaysDraft}
-            onChange={(event) => setLeadDaysDraft(event.target.value)}
-            onBlur={commitLeadDays}
-          />
-        </label>
-      </div>
-
-      {supportsPasskeys && (
+      <div className={styles.groups}>
         <div className={styles.group}>
-          <h2>Sign-in</h2>
+          <h2>Email reminders</h2>
           <p className="hint">
-            Set up Face ID or Touch ID on this device so you can sign in without
-            waiting for an email code. Your email code still works as a backup.
+            SubTrack emails you before anything is due, even when the app is
+            closed. Reminders go to your account email unless you change it
+            here.
           </p>
 
-          {passkeys.length > 0 && (
-            <ul className={styles.passkeyList}>
-              {passkeys.map((passkey) => (
-                <li key={passkey.id} className={styles.passkeyRow}>
-                  <span className={styles.passkeyMeta}>
-                    <span>{passkey.friendlyName || 'This device'}</span>
-                    <small>
-                      Added {format(parseISO(passkey.createdAt), 'PP')}
-                    </small>
-                  </span>
-                  <button
-                    type="button"
-                    className="icon-button icon-button-danger"
-                    onClick={() => setPendingDelete(passkey)}
-                    aria-label={`Remove ${passkey.friendlyName || 'this device'}`}
-                  >
-                    <TrashIcon size={18} />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
+          <div className={styles.stack}>
+            <label className="field">
+              <span>Send reminders to</span>
+              <input
+                type="email"
+                value={recipientDraft}
+                onChange={(event) => {
+                  setRecipientDraft(event.target.value);
+                  setRecipientError('');
+                }}
+                onBlur={commitRecipient}
+                placeholder={userEmail || 'you@example.com'}
+                aria-invalid={recipientError !== ''}
+                aria-describedby={
+                  recipientError ? 'recipient-error' : undefined
+                }
+              />
+            </label>
+            {recipientError && (
+              <p
+                id="recipient-error"
+                className="status status-error"
+                role="alert"
+              >
+                {recipientError}
+              </p>
+            )}
+          </div>
 
-          <button
-            className="button"
-            onClick={handleEnrollPasskey}
-            disabled={passkeyState === 'working'}
+          <div
+            className={styles.stack}
+            role="group"
+            aria-labelledby="remind-me"
           >
-            <FingerprintIcon size={18} />
-            {passkeyState === 'working'
-              ? 'Setting up…'
-              : 'Enable Face ID / Touch ID'}
+            <span className="field-label" id="remind-me">
+              Remind me
+            </span>
+            <div className="chip-row">
+              {OFFSET_CHOICES.map((choice) => {
+                const active = settings.reminderOffsets.includes(choice.value);
+                return (
+                  <button
+                    key={choice.value}
+                    type="button"
+                    className={`chip ${active ? 'chip-active' : ''}`}
+                    aria-pressed={active}
+                    onClick={() => toggleOffset(choice.value)}
+                  >
+                    {choice.label}
+                  </button>
+                );
+              })}
+            </div>
+            {settings.reminderOffsets.length === 0 && (
+              <p className="status">
+                No reminder emails will be sent. Pick at least one day.
+              </p>
+            )}
+          </div>
+
+          <p className="hint">
+            The test email goes to your sign-in address, {userEmail}.
+          </p>
+          <button
+            className="button button-block"
+            onClick={handleTestSend}
+            disabled={testState === 'sending'}
+          >
+            <MailIcon size={18} />
+            {testState === 'sending' ? 'Sending…' : 'Send a test email'}
           </button>
-          {passkeyMessage && (
+          {testMessage && (
             <p
-              className={`status ${
-                passkeyState === 'error' ? 'status-error' : ''
-              }`}
-              role={passkeyState === 'error' ? 'alert' : 'status'}
+              className={`status ${testState === 'error' ? 'status-error' : ''}`}
+              role={testState === 'error' ? 'alert' : 'status'}
             >
-              {passkeyMessage}
+              {testMessage}
             </p>
           )}
         </div>
-      )}
 
-      <div className={styles.group}>
-        <h2>Email reminders</h2>
-        <p className="hint">
-          SubTrack emails you before anything is due, even when the app is
-          closed. Reminders go to your account email unless you change it here.
-        </p>
-
-        <div className={styles.stack}>
-          <label className="field">
-            <span>Send reminders to</span>
+        <div className={styles.group}>
+          <h2>Due soon</h2>
+          <p className="hint">
+            Home lists what is due within this many days, and your lists give
+            those items a filled button. Your emails stay the same.
+          </p>
+          <label className={`field ${styles.short}`}>
+            <span>Show anything due within (days)</span>
             <input
-              type="email"
-              value={recipientDraft}
-              onChange={(event) => {
-                setRecipientDraft(event.target.value);
-                setRecipientError('');
-              }}
-              onBlur={commitRecipient}
-              placeholder={userEmail || 'you@example.com'}
-              aria-invalid={recipientError !== ''}
-              aria-describedby={recipientError ? 'recipient-error' : undefined}
+              type="number"
+              inputMode="numeric"
+              min="0"
+              max={MAX_LEAD_DAYS}
+              value={leadDaysDraft}
+              onChange={(event) => setLeadDaysDraft(event.target.value)}
+              onBlur={commitLeadDays}
             />
           </label>
-          {recipientError && (
-            <p
-              id="recipient-error"
-              className="status status-error"
-              role="alert"
+        </div>
+
+        {supportsPasskeys && (
+          <div className={styles.group}>
+            <h2>Sign-in</h2>
+            <p className="hint">
+              Set up Face ID or Touch ID on this device so you can sign in
+              without waiting for an email code. Your email code still works as
+              a backup.
+            </p>
+
+            {passkeys.length > 0 && (
+              <ul className={styles.passkeyList}>
+                {passkeys.map((passkey) => (
+                  <li key={passkey.id} className={styles.passkeyRow}>
+                    <span className={styles.passkeyMeta}>
+                      <span>{passkey.friendlyName || 'This device'}</span>
+                      <small>
+                        Added {format(parseISO(passkey.createdAt), 'PP')}
+                      </small>
+                    </span>
+                    <button
+                      type="button"
+                      className="icon-button icon-button-danger"
+                      onClick={() => setPendingDelete(passkey)}
+                      aria-label={`Remove ${passkey.friendlyName || 'this device'}`}
+                    >
+                      <TrashIcon size={18} />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <button
+              className="button"
+              onClick={handleEnrollPasskey}
+              disabled={passkeyState === 'working'}
             >
-              {recipientError}
-            </p>
-          )}
-        </div>
-
-        <div className={styles.stack} role="group" aria-labelledby="remind-me">
-          <span className="field-label" id="remind-me">
-            Remind me
-          </span>
-          <div className="chip-row">
-            {OFFSET_CHOICES.map((choice) => {
-              const active = settings.reminderOffsets.includes(choice.value);
-              return (
-                <button
-                  key={choice.value}
-                  type="button"
-                  className={`chip ${active ? 'chip-active' : ''}`}
-                  aria-pressed={active}
-                  onClick={() => toggleOffset(choice.value)}
-                >
-                  {choice.label}
-                </button>
-              );
-            })}
+              <FingerprintIcon size={18} />
+              {passkeyState === 'working'
+                ? 'Setting up…'
+                : 'Enable Face ID / Touch ID'}
+            </button>
+            {passkeyMessage && (
+              <p
+                className={`status ${
+                  passkeyState === 'error' ? 'status-error' : ''
+                }`}
+                role={passkeyState === 'error' ? 'alert' : 'status'}
+              >
+                {passkeyMessage}
+              </p>
+            )}
           </div>
-          {settings.reminderOffsets.length === 0 && (
-            <p className="status">
-              No reminder emails will be sent. Pick at least one day.
+        )}
+
+        <div className={styles.group}>
+          <h2>Backup</h2>
+          <p className="hint">
+            Save a copy of your data as a file. Restoring one replaces
+            everything in the app.
+          </p>
+          <div className="button-pair">
+            <button className="button" onClick={handleExport}>
+              <DownloadIcon size={18} /> Save a backup
+            </button>
+            <button
+              className="button"
+              onClick={() => fileInputRef.current?.click()}
+            >
+              <UploadIcon size={18} /> Restore a backup
+            </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="application/json"
+              hidden
+              onChange={handleImport}
+            />
+          </div>
+          {importMessage && (
+            <p
+              className={`status ${
+                importState === 'error' ? 'status-error' : ''
+              }`}
+              role={importState === 'error' ? 'alert' : 'status'}
+            >
+              {importMessage}
             </p>
           )}
         </div>
 
-        <p className="hint">
-          The test email goes to your sign-in address, {userEmail}.
-        </p>
-        <button
-          className="button button-block"
-          onClick={handleTestSend}
-          disabled={testState === 'sending'}
-        >
-          <MailIcon size={18} />
-          {testState === 'sending' ? 'Sending…' : 'Send a test email'}
-        </button>
-        {testMessage && (
-          <p
-            className={`status ${testState === 'error' ? 'status-error' : ''}`}
-            role={testState === 'error' ? 'alert' : 'status'}
-          >
-            {testMessage}
-          </p>
-        )}
-      </div>
-
-      <div className={styles.group}>
-        <h2>Backup</h2>
-        <p className="hint">
-          Save a copy of your data as a file. Restoring one replaces everything
-          in the app.
-        </p>
-        <div className="button-pair">
-          <button className="button" onClick={handleExport}>
-            Save a backup
+        <div className={styles.group}>
+          <h2>Account</h2>
+          <p className="hint">Signed in as {userEmail}.</p>
+          <button className="button" onClick={() => setConfirmSignOut(true)}>
+            <SignOutIcon size={18} /> Sign out
           </button>
-          <button
-            className="button"
-            onClick={() => fileInputRef.current?.click()}
-          >
-            Restore a backup
-          </button>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="application/json"
-            hidden
-            onChange={handleImport}
-          />
         </div>
-        {importMessage && (
-          <p
-            className={`status ${
-              importState === 'error' ? 'status-error' : ''
-            }`}
-            role={importState === 'error' ? 'alert' : 'status'}
-          >
-            {importMessage}
-          </p>
-        )}
       </div>
 
       {pendingDelete && (

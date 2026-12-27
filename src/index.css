@@ -1,7 +1,9 @@
 :root {
   /* Light theme. Neutral shell; colour belongs to the items. */
   --bg: #ffffff;
-  --surface-2: #eceef2;
+  /* A quiet panel on --bg, and the button that sits on either. */
+  --surface-1: #f5f6f8;
+  --surface-2: #e7e9ee;
   --text: #14161a;
   --text-muted: #5a5f69;
   --line: #dfe2e8;
@@ -63,7 +65,8 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #111317;
-    --surface-2: #23262c;
+    --surface-1: #1a1d22;
+    --surface-2: #2a2e36;
     --text: #f2f4f7;
     --text-muted: #a2a8b3;
     --line: #2e323a;
@@ -80,6 +83,11 @@
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  /* Keeps a focused control clear of the fixed tab bar. */
+  scroll-padding-bottom: 96px;
 }
 
 html,

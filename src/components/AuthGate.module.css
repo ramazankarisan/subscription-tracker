@@ -22,3 +22,7 @@
 .screen :global(.text-button) {
   align-self: flex-start;
 }
+
+.mark {
+  display: block;
+}
