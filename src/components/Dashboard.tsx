@@ -155,7 +155,7 @@ export function Dashboard({
       <div className={styles.columns}>
         {dueItems.length === 0 ? (
           <p className="empty-state">
-            {nothingDueLabel(leadDays)}
+            <span className={styles.clear}>{nothingDueLabel(leadDays)}</span>
             {next && (
               <>
                 <br />

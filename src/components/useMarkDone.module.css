@@ -39,10 +39,10 @@
   outline-color: currentColor;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 56.25em) {
   .region {
     /* Centred on the content, not on the side menu. */
-    left: calc(50% + 108px);
+    left: calc(50% + 6.75rem);
     bottom: 24px;
     width: 480px;
   }

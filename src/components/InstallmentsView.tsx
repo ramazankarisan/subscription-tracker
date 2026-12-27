@@ -126,7 +126,7 @@ export function InstallmentsView({ leadDays }: { leadDays: number }) {
                     {isComplete ? (
                       <span className="row-note">
                         <CheckIcon size={17} /> All {installment.totalPayments}{' '}
-                        payments made
+                        paid
                       </span>
                     ) : (
                       <button

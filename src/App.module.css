@@ -46,11 +46,11 @@
   background: none;
 }
 
-/* Wide window: the tab bar becomes a side menu and the lists use the width. */
-@media (min-width: 900px) {
+/* Wide window (900px, in em so large text keeps the phone layout): the tab bar becomes a side menu and the lists use the width. */
+@media (min-width: 56.25em) {
   .app {
-    max-width: 1120px;
-    padding-left: 216px;
+    max-width: 70rem;
+    padding-left: 13.5rem;
   }
 
   .main {

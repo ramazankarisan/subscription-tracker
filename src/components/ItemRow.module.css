@@ -126,23 +126,24 @@
 
 .actions {
   display: flex;
+  /* Large text drops the tools to a second line. */
+  flex-wrap: wrap;
   /* Boxes side by side share a height, so the strips line up. */
   margin-top: auto;
-  border-top: 1.5px solid var(--bg);
 }
 
 .actions > * {
-  flex: none;
+  flex: 1 0 48px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  width: 54px;
   min-height: 46px;
   padding: 4px;
   color: var(--item-muted);
   background: none;
   border: none;
+  border-top: 1.5px solid var(--bg);
   border-left: 1.5px solid var(--bg);
   cursor: pointer;
   transition: background 0.15s;
@@ -163,7 +164,8 @@
 
 /* Mark paid / Mark renewed takes the space the tools leave. */
 .actions > :global(.row-mark) {
-  flex: 1;
+  flex: 1000 0 auto;
+  padding-inline: 8px;
   font-size: 0.9375rem;
   font-weight: 600;
   color: var(--text);
@@ -171,7 +173,7 @@
 
 /* Leads to the provider's own page, which an arrow alone does not say. */
 .actions > :global(.row-link) {
-  width: auto;
+  flex-basis: auto;
   padding-inline: 12px;
   font-size: 0.875rem;
   font-weight: 500;
@@ -180,16 +182,16 @@
 
 /* A finished plan has no button to press here. */
 .actions > :global(.row-note) {
-  flex: 1;
+  flex: 1000 1 auto;
   font-size: 0.875rem;
   background: none;
   cursor: default;
 }
 
-/* Keeps four actions and the label on one line on the narrowest phones. */
+/* Keeps four actions on one line on the narrowest phones. */
 @media (max-width: 345px) {
   .actions > :not(:global(.row-mark), :global(.row-note)) {
-    width: 44px;
+    flex-basis: 44px;
     padding: 4px;
   }
 

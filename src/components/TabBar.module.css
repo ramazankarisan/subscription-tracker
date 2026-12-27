@@ -52,17 +52,21 @@
   font-weight: 600;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 56.25em) {
   .bar {
     top: 0;
-    left: max(0px, calc(50vw - 560px));
+    left: max(0px, calc(50vw - 35rem));
     right: auto;
     flex-direction: column;
     gap: 4px;
-    width: 216px;
+    width: 13.5rem;
     margin: 0;
     padding: 40px 12px;
     border-top: none;
+  }
+
+  .tab svg {
+    flex: none;
   }
 
   .tab {

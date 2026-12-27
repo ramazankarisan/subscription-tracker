@@ -267,7 +267,10 @@ export function SettingsView() {
   return (
     <section>
       <div className="view-header">
-        <h1>Settings</h1>
+        <div>
+          <h1>Settings</h1>
+          <p>Changes save automatically.</p>
+        </div>
       </div>
 
       <div className={styles.groups}>

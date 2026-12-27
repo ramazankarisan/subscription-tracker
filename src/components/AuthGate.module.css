@@ -25,4 +25,7 @@
 
 .mark {
   display: block;
+  /* The ink tile would vanish on the dark page. */
+  border: 1px solid var(--line);
+  border-radius: 14px;
 }

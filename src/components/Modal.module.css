@@ -15,6 +15,8 @@
   outline: none;
   max-height: 92dvh;
   overflow-y: auto;
+  /* Keeps a focused field clear of the fixed title and buttons. */
+  scroll-padding-block: 72px 88px;
   background: var(--bg);
   border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
 }

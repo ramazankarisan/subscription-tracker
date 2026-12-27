@@ -48,10 +48,10 @@
   max-width: 44ch;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 56.25em) {
   .columns {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-columns: minmax(0, 1fr) 20rem;
     gap: 12px;
     align-items: start;
   }
@@ -70,4 +70,13 @@
   .totals {
     padding-inline: var(--space-md);
   }
+
+  .reminders :global(.hint) {
+    padding-inline: 0;
+  }
+}
+
+.clear {
+  font-weight: 600;
+  color: var(--text);
 }

@@ -91,7 +91,11 @@ function SignIn() {
     });
     if (error) {
       setState('error');
-      setMessage(error.message);
+      setMessage(
+        error.name === 'AuthRetryableFetchError'
+          ? "Couldn't send the code. Check your connection and try again."
+          : error.message,
+      );
     } else {
       setStage('code');
       setState('idle');
